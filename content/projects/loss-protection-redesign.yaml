@@ -1,0 +1,186 @@
+title: Loss Protection redesign
+byline: Davek Accessories · Design + development
+summary: Four pages that customers use to replace a lost umbrella, redesigned
+  for five regional stores without touching the system behind them.
+category: design
+disciplines:
+  - Design
+  - Development
+published: true
+wide: false
+homeOrder: 1
+sortOrder: 2
+thumbnail: /images/projects/loss-protection-redesign/thumbnail.jpg
+role: E-commerce product designer
+company: Davek Accessories
+timeline: "2026"
+tools: Shopify, HTML, CSS, Claude
+heroImage: /images/projects/loss-protection-redesign/heroImage.jpg
+heroAlt: "Three redesigned Loss Protection forms on Davek green: invalid number,
+  country, and approved"
+briefText: >-
+  Davek customers who lose an umbrella can enter a Loss Protection number and
+  buy a replacement at up to half price. They arrive at a bad moment, and the
+  old pages made it worse: a bare text box, a gray system button, and an error
+  message in small red italics.
+
+
+  Nothing looked like the rest of the store. A page that looks broken is a hard
+  place to ask for trust.
+constraint: The backend was off-limits. An older script on another server
+  decides where each customer goes next, based on the exact fields each form
+  sends. I could change what people see, but not what the forms send.
+problemTitle: What the audit found
+problemIntro: Before restyling anything, I went through the original code for
+  every region. Some of the problems were more than cosmetic.
+problemHeadings:
+  first: Finding
+  second: Where
+  third: Why it matters
+problemRows:
+  - first: The form tag was missing
+    second: Canada, country page
+    third: Continue probably did nothing
+  - first: Region was not sent on retry
+    second: Canada and Japan, invalid page
+    third: On Canada, retries went to the wrong page
+  - first: Fields had no labels
+    second: Every region
+    third: Screen readers announced an unnamed text box
+  - first: “Select” counted as a product
+    second: Every region, product page
+    third: A customer could submit without choosing
+  - first: Errors relied on red text
+    second: Every region, invalid page
+    third: Easy to miss for people who don’t see red well
+problemText: ""
+processTitle: ""
+processIntro: ""
+options: []
+afterReviewLabel: ""
+afterReview: ""
+decisions:
+  - title: One card, one question
+    body: >-
+      Every page became the same light gray card with one question, one field,
+      and one button. Customers learn the pattern once.
+
+
+      The field and button share a row and a height, so the next step is
+      obvious. The fine print moved out of shouting capitals and under a thin
+      line.
+    image: /images/projects/loss-protection-redesign/decisions/0/image.jpg
+    imageAlt: "New number page: a gray card with a labeled field beside a green
+      Continue button"
+    image2: /images/projects/loss-protection-redesign/decisions/0/image2.jpg
+    image2Alt: "Reconstruction of the old number page: an unstyled text box and a
+      gray system button"
+  - title: Put the error where people look
+    body: >-
+      The old error sat below the button and the fine print. Now it sits right
+      above the field, before the customer types again.
+
+
+      A box, an icon, and a red field border carry the message, so it doesn’t
+      depend on color alone. Screen readers announce it too.
+    image: /images/projects/loss-protection-redesign/decisions/1/image.jpg
+    imageAlt: New invalid number page with a red error box above the field
+    image2: /images/projects/loss-protection-redesign/decisions/1/image2.jpg
+    image2Alt: Reconstruction of the old invalid number page with a red italic error
+      at the bottom
+  - title: Save the warning for last
+    body: >-
+      Each number works only once, and Continue uses it up. The page now goes in
+      order: good news, choice, then the warning directly above the button.
+
+
+      I made the warning amber instead of red. It is a caution, not a mistake.
+    image: /images/projects/loss-protection-redesign/decisions/2/image.jpg
+    imageAlt: "New approval page: green approval box, product menu, amber warning,
+      and Continue button"
+    image2: /images/projects/loss-protection-redesign/decisions/2/image2.jpg
+    image2Alt: Reconstruction of the old approval page, with the warning as red text
+  - title: Treat the code as a contract
+    body: >-
+      My first version used a newer kind of button. On the live Canada store,
+      valid numbers started going to a page that doesn’t exist. With Claude’s
+      help I compared what the old and new forms sent, and we went back to the
+      original button type.
+
+
+      That fixed the routing but broke the layout: the store theme stretched the
+      button and squeezed the field. I kept the original button and gave its
+      styles priority over the theme’s.
+    image: /images/projects/loss-protection-redesign/decisions/3/image.jpg
+    imageAlt: "Reconstruction of the layout bug: a stretched Continue button
+      squeezing the number field"
+    image2Alt: ""
+componentsTitle: "Components: three messages"
+componentsIntro: "Error, approval, and warning share one structure: a colored
+  bar, a tinted box, and an icon. One stylesheet covers all 17 pages, and every
+  rule is limited to these forms, so nothing else in the store changes."
+components:
+  - label: Error
+    caption: Something needs fixing. Sits above the field.
+    image: /images/projects/loss-protection-redesign/components/0/image.jpg
+    imageAlt: Red error box with an exclamation icon
+  - label: Approval
+    caption: Good news first, then the terms.
+    image: /images/projects/loss-protection-redesign/components/1/image.jpg
+    imageAlt: Green approval box with a check icon
+  - label: Warning
+    caption: A caution before a step that can’t be undone.
+    image: /images/projects/loss-protection-redesign/components/2/image.jpg
+    imageAlt: Amber warning box with a triangle icon
+galleryTitle: The flow
+galleryIntro: The country step appears only when the script can’t tell where the
+  customer is. An invalid number loops back for another try, and nothing is used
+  up until the last step.
+gallery:
+  - title: ""
+    caption: ""
+    size: full
+    image: /images/projects/loss-protection-redesign/gallery/0/image.jpg
+    alt: "Flow diagram: enter number, then a validity check. Invalid numbers loop
+      back. Valid numbers go to the country step if the region is unknown, then
+      to product choice, then Continue uses up the number"
+comparisons: []
+checkTitle: Checking the work
+checkIntro: I checked the new pages against the WCAG 2.2 AA accessibility
+  guidelines and measured the color contrast.
+checks:
+  - check: Message text
+    result: Holds up
+    finding: At least 8:1 in all three boxes, against a 4.5:1 minimum
+  - check: White text on the green button
+    result: Holds up
+    finding: 6.1:1
+  - check: Tap targets
+    result: Holds up
+    finding: Fields and buttons are 48px tall, double the 24px minimum
+  - check: Retry on the Canada store
+    result: Holds up
+    finding: A wrong number followed by a valid one now goes to the right page
+  - check: Spaces and hyphens
+    result: Needs work
+    finding: Customers are told not to type them. The form should remove them instead
+  - check: One source of truth
+    result: Needs work
+    finding: The styles live in one file per store, but the 17 pages are still
+      separate copies
+outcomeShipped: >-
+  One design across 17 pages for the US, Canada, UK, Australia, and Japan,
+  including a fully Japanese version. It needed no backend changes, and Canada’s
+  retry problem is fixed.
+
+
+  I used Claude to write and compare code. I chose what to change, tested it on
+  the live store, and caught the routing bug.
+outcomeDifferently: >-
+  Test one real number through the whole flow before going live. I would have
+  caught the button problem before a customer could.
+
+
+  I would also record completion rates and support tickets before launch, so
+  there is something to compare against.
+groups: []
