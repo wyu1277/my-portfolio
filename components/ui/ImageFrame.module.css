@@ -21,6 +21,8 @@
   background: none;
 }
 .naturalImg {
+  outline: 1px solid var(--border); /* keeps white screenshots from blending into the page */
+  outline-offset: -1px;
   display: block;
   width: 100%;
   height: auto;

@@ -1,7 +1,7 @@
 title: Le Waf
 byline: ETL Group · Product design
-summary: A premium redesign for an artisanal waffle brand, from sketches and
-  wireframes to high-fidelity design and front-end handoff.
+summary: An online store for an artisan Liège waffle, designed to look as good
+  as it tastes and to serve both snackers and shop owners.
 category: design
 disciplines:
   - Design
@@ -10,39 +10,192 @@ wide: false
 homeOrder: 3
 sortOrder: 3
 role: Product Designer
-company: ETL Group
-timeline: "[Dates]"
+company: ETL Group, for Le Waf
+timeline: About one week for the mockups
 tools: Figma, InVision
+heroImage: /images/projects/le-waf/heroImage.jpg
+heroAlt: "Le Waf homepage: a blueberry waffle on a dark plate beside the yellow
+  headline Best Waffle Ever"
 briefText: >-
-  Le Waf makes artisanal waffles and had gained attention from a Food Network
-  appearance. Their existing site didn't look like the product: it didn't feel
-  premium or show the craft behind it.
+  Le Waf makes artisan Liège waffles and had gained attention from a Food
+  Network appearance. Its existing site didn’t look like the product: it didn’t
+  feel premium or show the craft behind it.
 
 
-  They wanted a full redesign that built trust and made buying easy.
+  The company wanted a full redesign that built trust and made buying easy. I
+  took it from sketches to high-fidelity screens for the homepage, product page,
+  cart, and account pages, then handed the designs to the client’s engineers.
 constraint: ""
-processIntro: ""
-options: []
+problemTitle: Who the store serves
+problemIntro: "Le Waf sells to two kinds of buyer: people who want a box of
+  waffles, and businesses that want to sell them. The site also has to explain
+  why a Liège waffle isn’t the one you pour syrup on at breakfast."
+problemHeadings:
+  first: Visitor
+  second: What they came for
+  third: Where the design answers
+problemRows:
+  - first: Curious
+    second: What makes this waffle different
+    third: “The Le Waf Secret” explains the yeasted dough and pearl sugar, right
+      below the hero
+  - first: Hungry
+    second: A flavor to try and a quick way to buy it
+    third: “Take a Bite” shows four flavors with prices and Add to Cart
+  - first: Shop owner
+    second: Bulk, wrapped, or sleeved waffles to sell
+    third: “Share a Bite” breaks the black page with solid yellow, and Wholesale
+      stays in the main menu
+problemText: ""
+processTitle: "Process: from two sketches to one page"
+processIntro: I sketched before opening Figma. Two of the homepage sketches
+  answered different questions, so the final design uses a part of each.
+options:
+  - label: A
+    name: Products up front
+    note: A framed hero, the secret, then products. Easy to shop, but the photos
+      stay small.
+    chosen: false
+    image: /images/projects/le-waf/options/0/image.jpg
+    imageAlt: "Pencil sketch A: centered logo, framed hero, text section, and two
+      products"
+  - label: B
+    name: Full-width photos
+    note: Logo left, menu right, and three edge-to-edge images ending on a quote.
+      Big appetite, nothing to buy.
+    chosen: false
+    image: /images/projects/le-waf/options/1/image.jpg
+    imageAlt: "Pencil sketch B: logo at left, menu at right, and three full-width
+      image sections"
+  - label: C
+    name: The final design
+    note: B’s header, full-width images, and quote, followed by A’s products, now
+      four instead of two.
+    chosen: false
+    image: /images/projects/le-waf/options/2/image.jpg
+    imageAlt: Final homepage from the hero to the product grid
+afterReviewLabel: ""
 afterReview: ""
 decisions:
-  - title: Sketch first, polish later
-    body: Sketching showed me that modular sections with generous white space suited
-      a premium product, so I built the layouts around that.
-    imageAlt: ""
-  - title: Photography and story up front
-    body: The homepage opens on a large product image and a short brand story.
-      Product pages use big photography and describe the ingredients and the
-      care behind each waffle.
-    imageAlt: ""
-  - title: Handoff with the engineers
-    body: I imported the designs into InVision so the front-end engineers could
-      inspect them and export CSS, and I worked with them on interactions the
-      mockups didn't cover.
-    imageAlt: ""
-componentsIntro: ""
-components: []
-shippedIntro: ""
-outcomeShipped: Delivered and built by the client's front-end team. Post-launch
-  analytics belonged to the client, so I don't have performance figures to
-  share.
-outcomeDifferently: I'd now agree on success metrics with the client at the start of a project.
+  - title: Dark for the story, white for the shopping
+    body: >-
+      The brand pages sit on black so the waffles are the brightest thing on
+      screen. Yellow, taken from the logo, handles every headline and link.
+
+
+      The product page and cart switch to white. That is where people read
+      ingredients, check prices, and compare totals, so clarity matters more
+      than mood.
+    image: /images/projects/le-waf/decisions/0/image.jpg
+    imageAlt: "The Le Waf Secret section: yellow text on black beside a woman
+      holding a finger to her lips"
+    image2: /images/projects/le-waf/decisions/0/image2.jpg
+    image2Alt: Product page on white with a large packaged waffle, price, quantity,
+      and Add to Cart
+  - title: Keep the food facts close, but folded
+    body: >-
+      My sketch had one long description under the product. Food needs more than
+      that: cooking instructions, ingredients, nutrition, and allergens.
+
+
+      Seven expandable rows hold all of it. The price and Add to Cart stay near
+      the top, and someone with an allergy can go straight to the row they need.
+    image: /images/projects/le-waf/decisions/1/image.jpg
+    imageAlt: "Seven expandable rows: description, cooking instructions, serving
+      suggestions, ingredients, nutritional facts, allergens, and details"
+    image2: /images/projects/le-waf/decisions/1/image2.jpg
+    image2Alt: Pencil sketch of the product page with one description block
+  - title: Take the menu out of the cart
+    body: >-
+      The cart drops the main menu and keeps the logo, so the clearest next step
+      is checkout.
+
+
+      In the menu’s place is a customer care line with a phone number, email,
+      shipping, and FAQs. It answers last-minute doubts without sending people
+      back into the store.
+    image: /images/projects/le-waf/decisions/2/image.jpg
+    imageAlt: Cart page with logo, customer care line, two products, totals, and
+      Proceed to Checkout
+componentsTitle: "Components: the yellow outline"
+componentsIntro: One thin yellow line does most of the interface work. It marks
+  what can be clicked or filled in without covering the photography.
+components:
+  - label: Hover
+    caption: The photo dims, and the outline frames Add to Cart.
+    image: /images/projects/le-waf/components/0/image.jpg
+    imageAlt: Add to Cart in a yellow outline over a dimmed waffle
+  - label: Forms
+    caption: Fields and buttons use the same outline.
+    image: /images/projects/le-waf/components/1/image.jpg
+    imageAlt: Form fields drawn as yellow outlines on dark gray
+  - label: Diamonds
+    caption: The outline turns 45 degrees for social icons and the hero slider.
+    image: /images/projects/le-waf/components/2/image.jpg
+    imageAlt: Social icons in yellow diamonds
+galleryTitle: Sketch sheet and pages
+galleryIntro: ""
+gallery:
+  - title: The sketch sheet
+    caption: "One sheet covered six screens: two homepages, an About page, two
+      product pages, and a checkout with progress steps."
+    size: full
+    image: /images/projects/le-waf/gallery/0/image.jpg
+    alt: Six pencil wireframes on one sheet of paper
+  - title: Homepage, lower half
+    caption: Flavor of the month, wholesale, video, and social photos.
+    size: third
+    image: /images/projects/le-waf/gallery/1/image.jpg
+    alt: "Lower half of the homepage: recipe photos, flavor of the month, wholesale,
+      video, social photos, and footer"
+  - title: Product page
+    caption: Purchase details first, food facts next, related products last.
+    size: third
+    image: /images/projects/le-waf/gallery/2/image.jpg
+    alt: Full product page design
+  - title: Account pages
+    caption: Login and sign-up share one layout, so moving between them feels familiar.
+    size: third
+    image: /images/projects/le-waf/gallery/3/image.jpg
+    alt: Login page and create account page designs
+comparisons: []
+checkTitle: "Looking back: checking the work"
+checkIntro: For this case study I went back to the design files, measured the
+  color contrast, and looked for gaps I would catch today.
+checks:
+  - check: Yellow text on black
+    result: Holds up
+    finding: 17.3:1 contrast, against a 4.5:1 minimum
+  - check: Yellow text on dark gray panels
+    result: Holds up
+    finding: 14.1:1
+  - check: Text over the Secret photo
+    result: Needs work
+    finding: It dips to about 3.5:1 over the brightest areas. The photo should be
+      darker there
+  - check: Hero next step
+    result: Needs work
+    finding: Both sketches had a button in the hero, but the final design doesn’t
+  - check: Add to Cart on the homepage
+    result: Needs work
+    finding: Shown only on hover, so touch screens need a visible button
+  - check: Form labels
+    result: Needs work
+    finding: Labels sit inside the fields and would disappear as people type
+outcomeShipped: >-
+  I delivered the designs through InVision, where the client’s front-end team
+  could inspect them and export CSS, and I worked with them on interactions the
+  mockups didn’t cover. They built the site.
+
+
+  Post-launch analytics belonged to the client, so I don’t have performance
+  figures to share.
+outcomeDifferently: >-
+  Agree on success metrics with the client at the start, so there is a way to
+  tell whether the redesign worked.
+
+
+  I would also design the phone screens alongside the desktop ones. That would
+  have caught the hover-only button early.
+groups: []
+inPlace: []
