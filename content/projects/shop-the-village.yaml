@@ -33,33 +33,46 @@ groups:
   - title: Kiosk screens
     columns: 1fr 1fr 1fr
     tiles:
-      - name: Kiosk screen
-        caption: '[Format and size]'
+      - name: Holiday tree
+        caption: 'Kiosk screen'
         ratio: 3 / 4
         image: /images/projects/shop-the-village/groups/0/tiles/0/image.jpg
-      - name: Kiosk screen
-        caption: '[Format and size]'
+        alt: Blue kiosk screen with a lit holiday tree under the Washington Square
+          Arch, framed in a diamond
+      - name: Winter shopper
+        caption: 'Kiosk screen'
         ratio: 3 / 4
         image: /images/projects/shop-the-village/groups/0/tiles/1/image.jpg
-      - name: Kiosk screen
-        caption: '[Format and size]'
+        alt: Cream kiosk screen with a woman in a red coat carrying shopping bags,
+          framed in a diamond
+      - name: Dining out
+        caption: 'Kiosk screen'
         ratio: 3 / 4
         image: /images/projects/shop-the-village/groups/0/tiles/2/image.jpg
+        alt: Light blue kiosk screen with a glass of red wine and a plate of food,
+          framed in a diamond
   - title: Instagram posts
     columns: 1fr 1fr 1fr
     tiles:
-      - name: Instagram post
-        caption: '[Store name]'
+      - name: Brooklyn Kolache
+        caption: 'Instagram post'
         ratio: 1 / 1
-        image: /images/projects/shop-the-village/groups/1/tiles/0/image.png
-      - name: Instagram post
-        caption: '[Store name]'
+        image: /images/projects/shop-the-village/groups/1/tiles/0/image.jpg
+        alt: Instagram post for Brooklyn Kolache with a 10% December offer over a
+          purple iced drink
+      - name: Bravo’s Book Nook
+        caption: 'Instagram post'
         ratio: 1 / 1
-        image: /images/projects/shop-the-village/groups/1/tiles/1/image.png
-      - name: Instagram post
-        caption: '[Store name]'
+        image: /images/projects/shop-the-village/groups/1/tiles/1/image.jpg
+        alt: Instagram post for Bravo’s Book Nook with a 10% December offer over
+          stacked books
+      - name: Citarella Gourmet Market
+        caption: 'Instagram post'
         ratio: 1 / 1
-        image: /images/projects/shop-the-village/groups/1/tiles/2/image.png
+        image: /images/projects/shop-the-village/groups/1/tiles/2/image.jpg
+        alt: Instagram post for Citarella Gourmet Market with a tray of oysters on
+          ice
 reflection: >-
   Adapting an existing palette to a season taught me how far a brand can stretch
   while still looking like itself.
+heroAlt: Shop the Village kiosk poster beside the campaign logo on a cream background

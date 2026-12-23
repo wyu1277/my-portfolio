@@ -2,7 +2,10 @@ import type { Metadata } from "next";
 import { getSite } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "Contact" };
+export const metadata: Metadata = {
+  title: "Contact",
+  description: "Get in touch with Wilson Yu about design and front-end roles or projects.",
+};
 
 export default async function ContactPage() {
   const site = await getSite();

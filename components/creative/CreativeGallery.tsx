@@ -22,7 +22,7 @@ const filterFor: Record<Group | "campaigns", Filter> = {
 
 const sections = [
   { key: "email", title: "Email", note: "Built as templates", cols: 4, shadow: "ink" },
-  { key: "video", title: "Video ads", note: "6 to 14 seconds", cols: 4, shadow: "red" },
+  { key: "video", title: "Video ads", note: "Under 20 seconds", cols: 4, shadow: "red" },
   { key: "hero", title: "Site heroes", note: "", cols: 2, shadow: "red" },
   { key: "graphic", title: "Functional graphics", note: "", cols: 1, shadow: "gray" },
   { key: "campaigns", title: "Campaigns", note: "", cols: 2, shadow: "ink" },

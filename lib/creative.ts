@@ -7,7 +7,7 @@ import type { CreativeItem, Group } from "@/data/creative";
 const reader = createReader(process.cwd(), config);
 
 const DEFAULT_INTRO =
-  "I make the emails, video ads, and graphics that bring shoppers to a store. This is a selection. [Edit this intro in Keystatic under Creative page.]";
+  "I make the emails, video ads, and graphics that bring shoppers to a store. Here is a selection.";
 
 // Keystatic may hand back a full path, "slug/file.ext", or just "file.ext".
 // This checks the real files and returns whichever address works.

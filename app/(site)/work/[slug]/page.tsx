@@ -17,7 +17,18 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { slug } = await params;
   const project = (await available()).find((p) => p.slug === slug);
-  return project ? { title: project.title, description: project.summary } : { title: "Case study" };
+  if (!project) return { title: "Case study" };
+  return {
+    title: project.title,
+    description: project.summary,
+    openGraph: {
+      type: "article",
+      siteName: "WHYDesigns",
+      title: project.title,
+      description: project.summary,
+      ...(project.thumbnail ? { images: [project.thumbnail] } : {}),
+    },
+  };
 }
 
 export default async function CaseStudyPage({ params }: { params: Params }) {

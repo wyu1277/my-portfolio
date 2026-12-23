@@ -9,10 +9,10 @@ disciplines:
 published: true
 wide: false
 sortOrder: 1
-thumbnail: /images/projects/its-time-for-chelsea/thumbnail.png
+thumbnail: /images/projects/its-time-for-chelsea/thumbnail.jpg
 role: Graphic Design Intern
 company: Greenwich Village Chelsea Chamber of Commerce
-timeline: '[Dates]'
+timeline: 'Fall 2021'
 tools: Kiosk, market screens, social
 heroImage: /images/projects/its-time-for-chelsea/heroImage.jpg
 briefText: >-
@@ -34,33 +34,46 @@ groups:
   - title: Kiosk ads and market screens
     columns: 1fr 1fr 2fr
     tiles:
-      - name: Kiosk ad
-        caption: '[Format and size]'
+      - name: LinkNYC kiosk ad
+        caption: 'Vertical'
         ratio: 3 / 4
         image: /images/projects/its-time-for-chelsea/groups/0/tiles/0/image.jpg
+        alt: "Vertical kiosk ad: yellow It’s Time for Chelsea title, red
+          invitation, and a map of local businesses"
       - name: Chelsea Market screen
-        caption: '[Format and size]'
+        caption: 'Wide, over the High Line'
         ratio: 16 / 9
         image: /images/projects/its-time-for-chelsea/groups/0/tiles/1/image.jpg
+        alt: Wide screen ad with the Chelsea title, invitation, and map over a
+          photo of the High Line tracks
       - name: Chelsea Market screen
-        caption: '[Format and size]'
+        caption: 'Wide, over the city'
         ratio: 16 / 9
         image: /images/projects/its-time-for-chelsea/groups/0/tiles/2/image.jpg
+        alt: The same wide screen ad over a red-tinted photo of a Chelsea street
   - title: Instagram posts
     columns: 1fr 1fr 1fr
     tiles:
-      - name: Instagram post
-        caption: '[Business name]'
+      - name: 192 Books
+        caption: 'Instagram post'
         ratio: 1 / 1
-        image: /images/projects/its-time-for-chelsea/groups/1/tiles/0/image.png
-      - name: Instagram post
-        caption: '[Business name]'
+        image: /images/projects/its-time-for-chelsea/groups/1/tiles/0/image.jpg
+        alt: Instagram post for 192 Books, with white text over a photo of the
+          storefront
+      - name: Fonda
+        caption: 'Instagram post'
         ratio: 1 / 1
         image: /images/projects/its-time-for-chelsea/groups/1/tiles/1/image.png
-      - name: Instagram post
-        caption: '[Business name]'
+        alt: Instagram post for Fonda, a Mexican restaurant, with white text over a
+          photo of its patio
+      - name: Lobster Place
+        caption: 'Instagram post'
         ratio: 1 / 1
-        image: /images/projects/its-time-for-chelsea/groups/1/tiles/2/image.png
+        image: /images/projects/its-time-for-chelsea/groups/1/tiles/2/image.jpg
+        alt: Instagram post for Lobster Place, with white text over a photo of
+          lobsters on ice
 reflection: >-
   Designing within an existing brand system is its own skill: the work is making
   many pieces feel consistent across very different formats.
+heroAlt: It’s Time for Chelsea screen ad in yellow and red, with a neighborhood map,
+  shown over a photo of the High Line

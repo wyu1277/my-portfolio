@@ -20,7 +20,7 @@ function Tile({ tile }: { tile: CampaignTile }) {
         sizes="(max-width: 800px) 100vw, 40vw"
       />
       <p className={styles.tileName}>{tile.name}</p>
-      <p className={styles.tileCaption}>{tile.caption}</p>
+      {tile.caption && <p className={styles.tileCaption}>{tile.caption}</p>}
     </li>
   );
 }

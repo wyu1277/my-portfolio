@@ -3,6 +3,9 @@ import path from "node:path";
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
 
+// The live address. Used for shared links and the sitemap.
+export const SITE_URL = "https://www.whydesigns.co";
+
 const reader = createReader(process.cwd(), config);
 
 // Used until you fill in Site settings. Change them in Keystatic, not here.

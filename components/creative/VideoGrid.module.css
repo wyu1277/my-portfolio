@@ -87,8 +87,8 @@
 .playerWrap { position: relative; line-height: 0; }
 .player {
   display: block;
-  height: min(78dvh, 720px);
-  max-width: 92vw;
+  width: min(92vw, calc(min(78dvh, 720px) * (var(--ratio, 1))));
+  height: auto;
   background: #000;
 }
 .soundOff {

@@ -16,7 +16,7 @@ type Props = { project: Project; study: Study; next?: Project };
 
 function Table({ table, label }: { table: CaseTable; label: string }) {
   return (
-    <div className={styles.tableScroll} role="region" aria-label={label} tabIndex={0}>
+    <div className={styles.tableScroll} role="region" aria-label={`${label}: table`} tabIndex={0}>
       <table className={styles.table}>
         <thead>
           <tr>{table.headings.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>

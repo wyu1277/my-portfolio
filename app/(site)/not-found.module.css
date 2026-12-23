@@ -1,0 +1,6 @@
+.wrap { padding: var(--space-16) 0 var(--space-24); }
+.code { margin: 0 0 var(--space-4); color: var(--accent); font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+.title { font-size: var(--text-4xl); letter-spacing: -0.035em; line-height: 1.02; }
+.intro { margin: var(--space-6) 0; max-width: 34rem; color: var(--text-muted); font-size: var(--text-lg); }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: 0; font-weight: 700; }
+.links a { display: inline-flex; align-items: center; min-height: 44px; }

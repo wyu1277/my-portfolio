@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { CSSProperties, KeyboardEvent } from "react";
 import Image from "next/image";
 import type { CreativeItem } from "@/data/creative";
 import styles from "./VideoGrid.module.css";
@@ -108,7 +108,7 @@ export default function VideoGrid({ items }: { items: CreativeItem[] }) {
                 key={active.id}
                 ref={videoRef}
                 className={styles.player}
-                style={{ aspectRatio: active.ratio }}
+                style={{ aspectRatio: active.ratio, "--ratio": active.ratio } as CSSProperties}
                 autoPlay
                 muted
                 playsInline

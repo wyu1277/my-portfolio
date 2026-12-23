@@ -6,7 +6,10 @@ import { getAbout } from "@/lib/about";
 import { getSite } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = { title: "About" };
+export const metadata: Metadata = {
+  title: "About",
+  description: "Wilson Yu is a designer who codes, based in New York and open to design and front-end roles.",
+};
 
 export default async function AboutPage() {
   const [about, site] = await Promise.all([getAbout(), getSite()]);

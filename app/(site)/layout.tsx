@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import { SITE_URL } from "@/lib/site";
 import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -12,9 +13,10 @@ const bricolage = Bricolage_Grotesque({
 
 export const metadata: Metadata = {
   title: { default: "WHYDesigns: Designer + front-end developer", template: "%s | WHYDesigns" },
-    description: "Designer and front-end developer in New York. Why first, design second.",
-  // Remove this line when you are ready to launch, so search engines can index the site.
-  robots: { index: false, follow: false },
+  metadataBase: new URL(SITE_URL),
+  description: "Designer and front-end developer in New York. Why first, design second.",
+  openGraph: { type: "website", siteName: "WHYDesigns", locale: "en_US" },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
