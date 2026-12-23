@@ -116,16 +116,35 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
     hero: imageSrc(slug, e.heroImage),
     heroAlt: e.heroAlt || undefined,
     brief,
+    problem:
+      e.problemIntro || e.problemRows.length > 0 || e.problemText
+        ? {
+            title: e.problemTitle || "Background",
+            intro: e.problemIntro,
+            table:
+              e.problemRows.length > 0
+                ? {
+                    headings: [e.problemHeadings.first, e.problemHeadings.second, e.problemHeadings.third],
+                    rows: e.problemRows.map((r) => [r.first, r.second, r.third]),
+                  }
+                : undefined,
+            text: e.problemText,
+          }
+        : undefined,
     process:
       e.options.length > 0
         ? {
+            title: e.processTitle || "Process: options explored",
             intro: e.processIntro,
             options: e.options.map((o) => ({
               label: o.label,
+              name: o.name || undefined,
               note: o.note,
               chosen: o.chosen,
               image: imageSrc(slug, o.image),
+              imageAlt: o.imageAlt || undefined,
             })),
+            afterReviewLabel: e.afterReviewLabel || "What changed after review",
             afterReview: e.afterReview || undefined,
           }
         : undefined,
@@ -137,15 +156,18 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
             imageLabel: `Image: ${d.title}`,
             image: imageSrc(slug, d.image),
             imageAlt: d.imageAlt || undefined,
+            image2: imageSrc(slug, d.image2),
+            image2Alt: d.image2Alt || undefined,
           }))
         : undefined,
+    galleryTitle: e.galleryTitle || "The designs",
     galleryIntro: e.galleryIntro || undefined,
     gallery:
       e.gallery.length > 0
         ? e.gallery.map((g) => ({
             title: g.title,
             caption: g.caption,
-            wide: g.size === "full",
+            size: g.size,
             image: imageSrc(slug, g.image),
             alt: g.alt || undefined,
           }))
@@ -153,16 +175,29 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
     components:
       e.components.length > 0
         ? {
+            title: e.componentsTitle || "Components",
             intro: e.componentsIntro,
             items: e.components.map((c) => ({
               label: c.label,
               caption: c.caption,
               image: imageSrc(slug, c.image),
+              imageAlt: c.imageAlt || undefined,
             })),
           }
         : undefined,
     shippedVsDesigned:
       pairs.length > 0 || e.shippedIntro ? { intro: e.shippedIntro, pairs } : undefined,
+    check:
+      e.checks.length > 0
+        ? {
+            title: e.checkTitle || "Checking the work",
+            intro: e.checkIntro,
+            table: {
+              headings: ["Check", "Result", "What I found"],
+              rows: e.checks.map((c) => [c.check, c.result, c.finding]),
+            },
+          }
+        : undefined,
     outcome: { shipped: e.outcomeShipped, differently: e.outcomeDifferently },
   };
   return { kind: "case", study };

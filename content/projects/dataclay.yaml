@@ -1,9 +1,8 @@
 title: Dataclay redesign
 byline: Dataclay · UI/UX design
 summary: >-
-  Product, pricing, and learning pages for a B2B video-automation software
-  company. A product-colored card system, buttons, and shop comparison layouts
-  are still in use.
+  Helping After Effects artists, developers, and enterprise teams choose the
+  right video automation tool, then learn how to use it.
 category: design
 disciplines:
   - Design
@@ -16,56 +15,230 @@ company: Dataclay
 timeline: Oct 2023 to Oct 2024
 tools: Figma, Bricks Builder
 heroImage: /images/projects/dataclay/heroImage.jpg
+heroAlt: >-
+  Dataclay homepage design with four product letters in pink, purple, cyan, and
+  green around the headline Start creating with powerful video editing software
 briefText: >-
-  Dataclay makes software that automates personalized video production,
-  including Templater, an After Effects plugin. Their site was previously a
-  stock Wordpress template.
+  Dataclay makes software that automates personalized video. Its main product,
+  Templater, is an After Effects plugin that fills a video template with data,
+  so one design can become hundreds of versions.
 
 
-  The goal was a clear layout for a large site with four products and many plan
-  tiers, serving creatives, developers, and enterprise buyers.
+  The company was rebranding, and its site was a stock WordPress template. It
+  needed a clear structure for four products and many plan tiers. I designed the
+  key pages, then built most of them in Bricks Builder. This case study covers
+  two: the Templater shop page and the Screencasts tutorial library.
 constraint: >-
-  The brand identity and color palette were finalized before I started, so my
-  job was layout, organization, and applying the brand across the key pages.
+  The brand identity and palette were already set. My job was layout,
+  organization, and applying the brand: four neon colors on near-black, in one
+  typeface.
+problemTitle: What the pages had to solve
+problemIntro: >-
+  Templater comes in three editions that build on each other. The product copy
+  already described who each one suits, and those situations show what each
+  buyer needs from the page.
+problemHeadings:
+  first: Edition
+  second: Who is choosing it
+  third: What they need to know
+problemRows:
+  - first: Rig
+    second: >-
+      An artist tired of swapping content by hand, or preparing a template for
+      someone else
+    third: Is the basic edition enough for me?
+  - first: Pro
+    second: A studio turning a client’s data into many videos on a deadline
+    third: What does paying monthly add over Rig?
+  - first: Bot
+    second: A developer or team producing video on demand with nobody at the keyboard
+    third: Can I control it from my own system?
+problemText: >-
+  **Shop:** the buyer compares 17 features across three editions, then sets a
+  license type, a business size, and, for Pro and Bot, a billing period. They
+  also tick a box to accept the license definition.
+
+
+  **Screencasts:** a learner arrives with a product, a topic, and a skill level
+  in mind. A flat list of videos answers none of those.
+processTitle: 'Process: three shop layouts'
 processIntro: >-
-  For each page I presented about three layout options to the company's
-  technical lead and iterated on his feedback.
+  For each page I presented about three layouts to the technical lead and
+  revised from his feedback. The shop options use the same content. What changes
+  is the order, and the order decides which buyer the page serves first.
 options:
   - label: A
-    note: '[One line on the idea and the tradeoff.]'
+    name: Explain, then price
+    note: >-
+      Descriptions, comparison, then pricing. Teaches a new visitor, but a
+      returning buyer scrolls the whole page to reach the cart.
     chosen: false
+    image: /images/projects/dataclay/options/0/image.jpg
+    imageAlt: >-
+      Shop layout A, full page: edition descriptions, then feature table, then
+      pricing
   - label: B
-    note: '[One line on the idea and the tradeoff.]'
-    chosen: true
-  - label: C
-    note: '[One line on the idea and the tradeoff.]'
+    name: Price first
+    note: >-
+      License cards on top, use cases below, table last. Fast for a decided
+      buyer, and the green Pro column pulls the eye to the middle tier.
     chosen: false
-afterReview: '[One or two specific changes that came from his feedback.]'
+    image: /images/projects/dataclay/options/1/image.jpg
+    imageAlt: >-
+      Shop layout B, full page: pricing cards first, then use cases, then
+      feature table
+  - label: C
+    name: Color per edition
+    note: >-
+      Each edition gets its own color block. The easiest to tell apart, but it
+      drops the use cases, and no edition stands out.
+    chosen: false
+    image: /images/projects/dataclay/options/2/image.jpg
+    imageAlt: >-
+      Shop layout C, full page: pink, green, and cyan edition headers above
+      pricing
+afterReviewLabel: Where it landed
+afterReview: >-
+  the live shop page follows B’s order, with license cards first, then
+  descriptions and use cases, then the feature comparison.
 decisions:
-  - title: Color-coded cards for each product
+  - title: Let color show what each upgrade adds
     body: >-
-      Each Dataclay product has a vivid neon brand color, so I gave each card a
-      solid colored shadow showing which product it belongs to. [Why this
-      solution, and what the earlier options looked like.]
-  - title: A plan comparison that explains the choice
+      A 17-row table of identical checkmarks makes the reader do the
+      subtraction. In layout A, each dot takes the color of the edition that
+      introduces the feature.
+
+
+      Pink rows start at Rig, green at Pro, cyan at Bot. The table reads as
+      three steps, and the reason to upgrade is wherever the color changes.
+    image: /images/projects/dataclay/decisions/0/image.jpg
+    imageAlt: >-
+      Feature comparison table with pink, green, and cyan dots stepping down
+      from Rig to Pro to Bot
+  - title: Give each skill level one color
     body: >-
-      The shop page has to help buyers choose among many plan tiers. [How you
-      structured the comparison and what you rejected.]
-componentsIntro: '[A line on how the buttons and cards were designed to be reused across pages.]'
+      I tried two color systems for the tutorial cards. The louder one filled
+      whole cards with brand color, but Beginner could be purple on one card and
+      green on the next, so the color meant nothing.
+
+
+      The quieter one keeps every card white and uses color only on the level
+      badge and shadow: green for Beginner, cyan for Intermediate, purple for
+      Expert. I carried that system into the tablet topic pages.
+    image: /images/projects/dataclay/decisions/1/image.jpg
+    imageAlt: >-
+      White tutorial cards with green, cyan, and purple badges and shadows for
+      each skill level
+    image2: /images/projects/dataclay/decisions/1/image2.jpg
+    image2Alt: >-
+      Earlier version: cards filled with different brand colors, where level
+      colors change from card to card
+  - title: Keep filtering beside the results
+    body: >-
+      Filters open in a side panel over the dimmed page, so the learner keeps
+      their place. Topics and levels sit in one list, and each shows how many
+      videos it holds before it is picked.
+
+
+      The result count and Clear Filters stay at the top, and Done stays at the
+      bottom. On a landscape tablet the list scrolls between them.
+    image: /images/projects/dataclay/decisions/2/image.jpg
+    imageAlt: >-
+      Tablet filter panel with topic and level checkboxes, video counts, Clear
+      Filters, and a Done button
+componentsTitle: 'Components: buttons'
+componentsIntro: >-
+  Buttons appear on every page and on every brand color, so I studied how far
+  they could stretch. The studies cover weight, letter spacing, line height,
+  wrapping, and icons.
 components:
-  - label: Buttons
-    caption: '[Caption]'
-  - label: Cards
-    caption: '[Caption]'
-shippedIntro: >-
-  The card style, buttons, and shop comparison layouts remain in use on the live
-  site. Other pages have changed since.
-gallery: []
+  - label: States
+    caption: >-
+      Normal, hover, disabled, secondary, active tab, and links, each in three
+      letter cases.
+    image: /images/projects/dataclay/components/0/image.jpg
+    imageAlt: >-
+      Button states: normal purple, hover green, disabled gray, secondary
+      outline, active tab, and links
+  - label: Limits
+    caption: From 44 by 44px, a comfortable touch target, up to 200 by 80px.
+    image: /images/projects/dataclay/components/1/image.jpg
+    imageAlt: >-
+      Button limits: minimum 44 by 44 pixels, maximum 200 by 80 pixels, letter
+      spacing, wrapping, and icons
+  - label: Backgrounds
+    caption: >-
+      Nine backgrounds. On the two bright purples, the default button switches
+      from purple to green.
+    image: /images/projects/dataclay/components/2/image.jpg
+    imageAlt: >-
+      Buttons tested on nine background colors in regular, hover, and disabled
+      states
+galleryTitle: Screencasts across screens
+galleryIntro: >-
+  The library has two levels. The main page previews three videos per product,
+  one at each skill level. View Topic opens the full set for that product, with
+  filter and sort.
+gallery:
+  - title: Main page, desktop
+    caption: One row per product, one card per level.
+    size: third
+    image: /images/projects/dataclay/gallery/0/image.jpg
+    alt: Screencasts main page on desktop with Templater, Que, and Autografs rows
+  - title: Topic page, portrait tablet
+    caption: The same cards, with larger filter and sort controls.
+    size: third
+    image: /images/projects/dataclay/gallery/1/image.jpg
+    alt: Templater topic page on a portrait tablet with filter and sort controls
+  - title: Filters, landscape tablet
+    caption: A narrower panel, with a fixed Done button.
+    size: third
+    image: /images/projects/dataclay/gallery/2/image.jpg
+    alt: Filter panel on a landscape tablet, covering a third of the screen
 comparisons: []
+checkTitle: 'Looking back: checking the work'
+checkIntro: >-
+  For this case study I went back to the design files, measured the color
+  contrast, and compared the shop table with Nielsen Norman Group’s 2024
+  [guidance on comparison
+  tables](https://www.nngroup.com/articles/comparison-tables/).
+checks:
+  - check: Three options, side by side
+    result: Holds up
+    finding: >-
+      Within the five-item limit suggested for a fixed table, with editions as
+      columns and features as rows
+  - check: Unfamiliar terms explained
+    result: Holds up
+    finding: “Tap on features for more info” opens a definition for each row
+  - check: Edition names stay visible
+    result: Needs work
+    finding: >-
+      Nothing in the design keeps the headers in view. On a 17-row table they
+      should stick to the top
+  - check: Dark text on green buttons
+    result: Holds up
+    finding: 14.1:1 contrast, against a 4.5:1 minimum
+  - check: White text on purple buttons
+    result: Holds up
+    finding: 6.4:1
+  - check: Gray tags on white cards
+    result: Needs work
+    finding: 4.1:1, just under the minimum
+  - check: Purple breadcrumb on navy
+    result: Needs work
+    finding: 3.8:1. Passes only as large text
 outcomeShipped: >-
-  The card style, buttons, and the shop and plan comparison layouts are still in
-  use. I built most of the pages in Bricks Builder, and the technical lead added
-  code for the interactive elements.
-outcomeDifferently: '[Your answer.]'
+  I built most of the pages in Bricks Builder, and the technical lead added code
+  for the interactive elements. The card style, the buttons, and the shop
+  comparison layout are still in use. Other pages have changed since.
+outcomeDifferently: >-
+  Give each color one job. The same four colors stand for products on the
+  homepage, editions in the shop, and skill levels in Screencasts. Each page
+  works alone, but the meaning resets between them.
+
+
+  I would define those roles first, then fix the two contrast misses and make
+  the table headers stick.
 groups: []
 inPlace: []

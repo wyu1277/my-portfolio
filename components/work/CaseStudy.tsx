@@ -1,8 +1,9 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import ImageFrame from "@/components/ui/ImageFrame";
+import RichText from "@/components/ui/RichText";
 import type { Project } from "@/data/projects";
-import type { CaseStudy as Study } from "@/data/case-studies";
+import type { CaseStudy as Study, CaseTable } from "@/data/case-studies";
 import styles from "./CaseStudy.module.css";
 
 const categoryLabel = {
@@ -12,6 +13,25 @@ const categoryLabel = {
 } as const;
 
 type Props = { project: Project; study: Study; next?: Project };
+
+function Table({ table, label }: { table: CaseTable; label: string }) {
+  return (
+    <div className={styles.tableScroll} role="region" aria-label={label} tabIndex={0}>
+      <table className={styles.table}>
+        <thead>
+          <tr>{table.headings.map((h, i) => <th key={i} scope="col">{h}</th>)}</tr>
+        </thead>
+        <tbody>
+          {table.rows.map((r, i) => (
+            <tr key={i}>
+              {r.map((c, j) => (j === 0 ? <th key={j} scope="row">{c}</th> : <td key={j}>{c}</td>))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
+}
 
 export default function CaseStudy({ project, study, next }: Props) {
   const sections: { title: string; note?: string; body: ReactNode }[] = [];
@@ -33,10 +53,24 @@ export default function CaseStudy({ project, study, next }: Props) {
     ),
   });
 
+  if (study.problem) {
+    const b = study.problem;
+    sections.push({
+      title: b.title,
+      body: (
+        <>
+          <RichText text={b.intro} className={styles.text} />
+          {b.table && <Table table={b.table} label={b.title} />}
+          <RichText text={b.text} className={styles.text} />
+        </>
+      ),
+    });
+  }
+
   if (study.process) {
     const p = study.process;
     sections.push({
-      title: "Process: options explored",
+      title: p.title,
       body: (
         <>
           <p className={styles.text}>{p.intro}</p>
@@ -45,14 +79,14 @@ export default function CaseStudy({ project, study, next }: Props) {
               <li key={o.label}>
                 <ImageFrame
                   src={o.image}
-                  alt=""
+                  alt={o.imageAlt ?? ""}
                   label={`Option ${o.label}`}
                   ratio="4 / 3"
                   shadow={o.chosen ? "ink" : "gray"}
                   sizes="(max-width: 800px) 100vw, 30vw"
                 />
                 <p className={styles.optName}>
-                  Option {o.label}
+                  {o.name ? `${o.label}. ${o.name}` : `Option ${o.label}`}
                   {o.chosen && <span className={styles.chosen}>Chosen</span>}
                 </p>
                 <p className={styles.optNote}>{o.note}</p>
@@ -61,7 +95,7 @@ export default function CaseStudy({ project, study, next }: Props) {
           </ul>
           {p.afterReview && (
             <p className={styles.text}>
-              <strong>What changed after review:</strong> {p.afterReview}
+              <strong>{p.afterReviewLabel}:</strong> {p.afterReview}
             </p>
           )}
         </>
@@ -78,11 +112,14 @@ export default function CaseStudy({ project, study, next }: Props) {
             <article key={d.title} className={i % 2 === 1 ? `${styles.decision} ${styles.flip}` : styles.decision}>
               <div className={styles.decisionMedia}>
                 <ImageFrame src={d.image} alt={d.imageAlt ?? ""} label={d.imageLabel} ratio="4 / 3" sizes="(max-width: 800px) 100vw, 40vw" />
+                {d.image2 && (
+                  <ImageFrame src={d.image2} alt={d.image2Alt ?? ""} label={d.imageLabel} shadow="gray" sizes="(max-width: 800px) 100vw, 40vw" />
+                )}
               </div>
               <div>
                 <p className={styles.eyebrow}>Decision {i + 1}</p>
                 <h3 className={styles.decisionTitle}>{d.title}</h3>
-                <p className={styles.text}>{d.body}</p>
+                <RichText text={d.body} className={styles.text} />
               </div>
             </article>
           ))}
@@ -92,20 +129,20 @@ export default function CaseStudy({ project, study, next }: Props) {
   }
   if (study.gallery) {
     sections.push({
-      title: "The designs",
-      note: "A selection of pages",
+      title: study.galleryTitle,
+      note: study.galleryTitle === "The designs" ? "A selection of pages" : undefined,
       body: (
         <>
           {study.galleryIntro && <p className={styles.text}>{study.galleryIntro}</p>}
           <ul className={styles.gallery}>
             {study.gallery.map((g, i) => (
-              <li key={i} className={g.wide ? styles.galleryWide : undefined}>
+              <li key={i} className={g.size === "full" ? styles.galleryWide : g.size === "third" ? styles.galleryThird : undefined}>
                 <ImageFrame
                   src={g.image}
                   alt={g.alt ?? ""}
                   label={g.title || "Page"}
                   ratio="4 / 3"
-                  sizes={g.wide ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 35vw"}
+                  sizes={g.size === "full" ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 35vw"}
                 />
                 {g.title && <p className={styles.optName}>{g.title}</p>}
                 {g.caption && <p className={styles.optNote}>{g.caption}</p>}
@@ -118,15 +155,15 @@ export default function CaseStudy({ project, study, next }: Props) {
   }
   if (study.components) {
     sections.push({
-      title: "Components",
-      note: "Optional section",
+      title: study.components.title,
       body: (
         <>
           <p className={styles.text}>{study.components.intro}</p>
-          <ul className={styles.tiles}>
+          <ul className={study.components.items.length === 3 ? `${styles.tiles} ${styles.tilesThree}` : styles.tiles}>
             {study.components.items.map((c) => (
               <li key={c.label}>
-                <ImageFrame src={c.image} alt="" label={c.label} ratio="3 / 2" sizes="(max-width: 800px) 50vw, 20vw" />
+                <ImageFrame src={c.image} alt={c.imageAlt ?? ""} label={c.label} ratio="3 / 2" sizes="(max-width: 800px) 50vw, 20vw" />
+                {study.components?.items.length === 3 && <p className={styles.optName}>{c.label}</p>}
                 <p className={styles.optNote}>{c.caption}</p>
               </li>
             ))}
@@ -164,17 +201,30 @@ export default function CaseStudy({ project, study, next }: Props) {
     });
   }
 
+  if (study.check) {
+    const c = study.check;
+    sections.push({
+      title: c.title,
+      body: (
+        <>
+          <RichText text={c.intro} className={styles.text} />
+          <Table table={c.table} label={c.title} />
+        </>
+      ),
+    });
+  }
+
   sections.push({
     title: "Outcome and reflection",
     body: (
       <div className={styles.outcome}>
         <div>
           <h3 className={styles.outcomeHead}>What shipped</h3>
-          <p className={styles.text}>{study.outcome.shipped}</p>
+          <RichText text={study.outcome.shipped} className={styles.text} />
         </div>
         <div>
           <h3 className={styles.outcomeHead}>What I would do differently</h3>
-          <p className={styles.text}>{study.outcome.differently}</p>
+          <RichText text={study.outcome.differently} className={styles.text} />
         </div>
       </div>
     ),

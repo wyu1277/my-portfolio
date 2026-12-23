@@ -35,8 +35,12 @@
   cursor: zoom-out;
 }
 
+.tall { overflow-y: auto; }
+.tall[open] { align-items: flex-start; }
+.tall .big { width: min(100%, 60rem); max-height: none; }
+
 .close {
-  position: absolute;
+  position: fixed;
   top: var(--space-4);
   right: var(--space-4);
   min-height: 44px;

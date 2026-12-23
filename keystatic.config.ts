@@ -8,6 +8,9 @@ const photo = (label: string) =>
     publicPath: "/images/projects/",
   });
 
+// Text fields drawn by the RichText component.
+const richHint = "Blank line = new paragraph. **words** = bold. [words](https://address) = link.";
+
 const shape = () =>
   fields.select({
     label: "Shape",
@@ -277,36 +280,83 @@ export default config({
         constraint: fields.text({ label: "Page · Constraint (optional)", multiline: true }),
 
         // ---- Case study layout ----
+        problemTitle: fields.text({
+          label: "Case study · Background: heading",
+          description: "Optional section after the brief. It shows only when the intro, table, or text is filled in.",
+        }),
+        problemIntro: fields.text({ label: "Case study · Background: intro", multiline: true, description: richHint }),
+        problemHeadings: fields.object(
+          {
+            first: fields.text({ label: "Column 1 heading" }),
+            second: fields.text({ label: "Column 2 heading" }),
+            third: fields.text({ label: "Column 3 heading" }),
+          },
+          { label: "Case study · Background: table headings" },
+        ),
+        problemRows: fields.array(
+          fields.object({
+            first: fields.text({ label: "Column 1" }),
+            second: fields.text({ label: "Column 2", multiline: true }),
+            third: fields.text({ label: "Column 3", multiline: true }),
+          }),
+          { label: "Case study · Background: table rows", itemLabel: (p) => p.fields.first.value || "Row" },
+        ),
+        problemText: fields.text({
+          label: "Case study · Background: text under the table",
+          multiline: true,
+          description: richHint,
+        }),
+        processTitle: fields.text({
+          label: "Case study · Options heading",
+          description: "Leave empty for “Process: options explored”.",
+        }),
         processIntro: fields.text({ label: "Case study · Options intro", multiline: true }),
         options: fields.array(
           fields.object({
             label: fields.text({ label: "Label", description: "e.g. A, B, C" }),
+            name: fields.text({ label: "Short name (optional)", description: "e.g. Price first" }),
             note: fields.text({ label: "One line on the idea and the tradeoff", multiline: true }),
             chosen: fields.checkbox({ label: "Chosen", defaultValue: false }),
             image: photo("Image"),
+            imageAlt: fields.text({ label: "Image description", description: "For screen readers." }),
           }),
           { label: "Case study · Options explored", itemLabel: (p) => `Option ${p.fields.label.value}` },
         ),
-        afterReview: fields.text({ label: "Case study · What changed after review", multiline: true }),
+        afterReviewLabel: fields.text({
+          label: "Case study · Lead-in for the closing line",
+          description: "The bold words that start the line. Leave empty for “What changed after review”.",
+        }),
+        afterReview: fields.text({ label: "Case study · Closing line under the options", multiline: true }),
         decisions: fields.array(
           fields.object({
             title: fields.text({ label: "Title" }),
-            body: fields.text({ label: "Text", multiline: true }),
+            body: fields.text({ label: "Text", multiline: true, description: richHint }),
             image: photo("Image"),
             imageAlt: fields.text({ label: "Image description" }),
+            image2: photo("Second image (optional), e.g. the version you rejected"),
+            image2Alt: fields.text({ label: "Second image description" }),
           }),
           { label: "Case study · Key decisions", itemLabel: (p) => p.fields.title.value || "Decision" },
         ),
+        componentsTitle: fields.text({
+          label: "Case study · Components heading",
+          description: "Leave empty for “Components”.",
+        }),
         componentsIntro: fields.text({ label: "Case study · Components intro", multiline: true }),
         components: fields.array(
           fields.object({
             label: fields.text({ label: "Label" }),
             caption: fields.text({ label: "Caption" }),
             image: photo("Image"),
+            imageAlt: fields.text({ label: "Image description", description: "For screen readers." }),
           }),
           { label: "Case study · Components", itemLabel: (p) => p.fields.label.value || "Component" },
         ),
         shippedIntro: fields.text({ label: "Case study · Shipped vs. designed intro", multiline: true }),
+        galleryTitle: fields.text({
+          label: "Case study · The designs: heading",
+          description: "Leave empty for “The designs”.",
+        }),
         galleryIntro: fields.text({ label: "Case study · The designs: intro", multiline: true }),
         gallery: fields.array(
           fields.object({
@@ -315,6 +365,7 @@ export default config({
             size: fields.select({
               label: "Size",
               options: [
+                { label: "Third width", value: "third" },
                 { label: "Half width", value: "half" },
                 { label: "Full width", value: "full" },
               ],
@@ -344,8 +395,32 @@ export default config({
         ),
         designImage: photo("Case study · Shipped vs. designed: my design file"),
         liveImage: photo("Case study · Shipped vs. designed: live site"),
-        outcomeShipped: fields.text({ label: "Case study · What shipped", multiline: true }),
-        outcomeDifferently: fields.text({ label: "Case study · What I would do differently", multiline: true }),
+        checkTitle: fields.text({
+          label: "Case study · Checking the work: heading",
+          description: "Optional section before the outcome. It shows only when there is at least one check.",
+        }),
+        checkIntro: fields.text({ label: "Case study · Checking the work: intro", multiline: true, description: richHint }),
+        checks: fields.array(
+          fields.object({
+            check: fields.text({ label: "What was checked" }),
+            result: fields.select({
+              label: "Result",
+              options: [
+                { label: "Holds up", value: "Holds up" },
+                { label: "Needs work", value: "Needs work" },
+              ],
+              defaultValue: "Holds up",
+            }),
+            finding: fields.text({ label: "What you found", multiline: true }),
+          }),
+          { label: "Case study · Checking the work: checks", itemLabel: (p) => p.fields.check.value || "Check" },
+        ),
+        outcomeShipped: fields.text({ label: "Case study · What shipped", multiline: true, description: richHint }),
+        outcomeDifferently: fields.text({
+          label: "Case study · What I would do differently",
+          multiline: true,
+          description: richHint,
+        }),
 
         // ---- Campaign layout ----
         groups: fields.array(

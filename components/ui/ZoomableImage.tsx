@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import styles from "./ZoomableImage.module.css";
 
@@ -8,6 +8,8 @@ type Props = { src: string; alt: string; sizes: string; className?: string };
 
 export default function ZoomableImage({ src, alt, sizes, className }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
+  // Full-page screenshots are shown at reading width and scroll.
+  const [tall, setTall] = useState(false);
 
   return (
     <>
@@ -22,7 +24,7 @@ export default function ZoomableImage({ src, alt, sizes, className }: Props) {
 
       <dialog
         ref={dialogRef}
-        className={styles.dialog}
+        className={tall ? `${styles.dialog} ${styles.tall}` : styles.dialog}
         aria-label={alt || "Enlarged image"}
         onClick={(e) => {
           if (e.target === dialogRef.current || (e.target as HTMLElement).dataset.close) {
@@ -35,7 +37,14 @@ export default function ZoomableImage({ src, alt, sizes, className }: Props) {
         </button>
         {/* Plain img on purpose: shows the original file at full detail. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={src} alt={alt} className={styles.big} loading="lazy" data-close="" />
+        <img
+          src={src}
+          alt={alt}
+          className={styles.big}
+          loading="lazy"
+          data-close=""
+          onLoad={(e) => setTall(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth * 2)}
+        />
       </dialog>
     </>
   );
