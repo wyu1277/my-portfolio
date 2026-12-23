@@ -440,8 +440,6 @@ export default config({
           }),
           { label: "Campaign · The work, grouped by format", itemLabel: (p) => p.fields.title.value || "Group" },
         ),
-        inPlaceNote: fields.text({ label: "Campaign · Seen in place: note", multiline: true }),
-        inPlace: tiles("Campaign · Seen in place: photos"),
         reflection: fields.text({ label: "Campaign · Reflection", multiline: true }),
       },
     }),

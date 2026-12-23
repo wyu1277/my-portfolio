@@ -23,7 +23,6 @@ export type CampaignStudy = {
   heroAlt?: string;
   brief: { paragraphs: string[]; constraint?: string };
   groups: CampaignGroup[];
-  inPlace?: { note: string; tiles: CampaignTile[] };
   reflection: string;
 };
 
@@ -64,13 +63,6 @@ export const campaignStudies: Record<string, CampaignStudy | undefined> = {
         ],
       },
     ],
-    inPlace: {
-      note: "Only use photos you took or have permission to use.",
-      tiles: [
-        { label: "Photo: kiosk on the street", name: "LinkNYC kiosk", caption: "[Where and when]", ratio: "4 / 3" },
-        { label: "Photo: screen at Chelsea Market", name: "Chelsea Market", caption: "[Where and when]", ratio: "4 / 3" },
-      ],
-    },
     reflection:
       "Designing within an existing brand system is its own skill: the work is making many pieces feel consistent across very different formats.",
   },

@@ -83,7 +83,6 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
       heroAlt: e.heroAlt || undefined,
       brief,
       groups: e.groups.map((g) => ({ title: g.title, columns: g.columns, tiles: g.tiles.map(tile) })),
-      inPlace: e.inPlace.length > 0 ? { note: e.inPlaceNote, tiles: e.inPlace.map(tile) } : undefined,
       reflection: e.reflection,
     };
     return { kind: "campaign", study };

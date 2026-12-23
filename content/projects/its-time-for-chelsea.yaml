@@ -61,14 +61,6 @@ groups:
         caption: '[Business name]'
         ratio: 1 / 1
         image: /images/projects/its-time-for-chelsea/groups/1/tiles/2/image.png
-inPlaceNote: Only use photos you took or have permission to use.
-inPlace:
-  - name: LinkNYC kiosk
-    caption: '[Where and when]'
-    ratio: 4 / 3
-  - name: Chelsea Market
-    caption: '[Where and when]'
-    ratio: 4 / 3
 reflection: >-
   Designing within an existing brand system is its own skill: the work is making
   many pieces feel consistent across very different formats.

@@ -64,23 +64,6 @@ export default function CampaignStudy({ project, study, next }: Props) {
     ),
   });
 
-  if (study.inPlace) {
-    sections.push({
-      title: "Seen in place",
-      note: "Optional section",
-      body: (
-        <>
-          <ul className={styles.tiles} style={{ "--cols": "1fr 1fr" } as CSSProperties}>
-            {study.inPlace.tiles.map((t, i) => (
-              <Tile key={i} tile={t} />
-            ))}
-          </ul>
-          <p className={base.text}>{study.inPlace.note}</p>
-        </>
-      ),
-    });
-  }
-
   sections.push({
     title: "Reflection",
     body: <p className={base.text}>{study.reflection}</p>,

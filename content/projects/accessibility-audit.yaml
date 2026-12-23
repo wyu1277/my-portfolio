@@ -73,4 +73,3 @@ outcomeDifferently: >-
   Automating the regression checklist so it runs on each theme update, and
   adding JAWS and VoiceOver to my testing.
 groups: []
-inPlace: []
