@@ -63,6 +63,8 @@
   --radius-pill: 999px;    /* filter chips */
   /* Images and thumbnails stay square-cornered so the work looks uncropped and exact. */
 
+  --header-height: 4.25rem; /* phone header, which stays at the top while you scroll */
+
   /* Motion */
   --ease: cubic-bezier(0.2, 0, 0, 1);
   --duration: 150ms;
@@ -72,6 +74,11 @@
 *, *::before, *::after { box-sizing: border-box; }
 
 html { -webkit-text-size-adjust: 100%; }
+
+/* Keep links and keyboard focus from landing under the phone header */
+@media (max-width: 800px) {
+  html { scroll-padding-top: calc(var(--header-height) + var(--space-4)); }
+}
 
 body {
   margin: 0;

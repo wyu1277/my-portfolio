@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
-import { SITE_URL } from "@/lib/site";
+import { SITE_URL, getSite } from "@/lib/site";
 import "../globals.css";
 
 const bricolage = Bricolage_Grotesque({
@@ -19,12 +19,13 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default async function RootLayout({ children }: { children: React.ReactNode }) {
+  const site = await getSite();
   return (
     <html lang="en" className={bricolage.variable} suppressHydrationWarning>
       <body>
         <a href="#main" className="skip-link">Skip to content</a>
-        <Nav />
+        <Nav email={site.email} resume={site.resume} location={site.location} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
       </body>
