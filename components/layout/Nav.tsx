@@ -18,39 +18,47 @@ type Props = { email?: string; resume?: string; location?: string };
 
 export default function Nav({ email, resume, location }: Props) {
   const pathname = usePathname();
-  const [open, setOpen] = useState(false);
+  // "closing" lasts only while the sheet slides away. The closing animation is tied
+  // to it, so rotating the phone or resizing the window can't set it off.
+  const [menu, setMenu] = useState<"closed" | "open" | "closing">("closed");
+  const open = menu === "open";
   const buttonRef = useRef<HTMLButtonElement>(null);
   const isActive = (href: string) => pathname === href || pathname.startsWith(href + "/");
-  const close = () => setOpen(false);
+  const close = () => setMenu((m) => (m === "open" ? "closing" : m));
+
+  // Switching to the wide layout resets the menu at once, with no animation.
+  useEffect(() => {
+    const wide = window.matchMedia("not all and (max-width: 800px)");
+    const reset = () => setMenu("closed");
+    wide.addEventListener("change", reset);
+    return () => wide.removeEventListener("change", reset);
+  }, []);
 
   // While the phone menu is open: hold the page behind it still, keep keyboard
-  // focus in the menu, and close on Escape, Back, or a switch to the wide layout.
+  // focus in the menu, and close on Escape or Back.
   useEffect(() => {
     if (!open) return;
     const behind = document.querySelectorAll<HTMLElement>("body > main, body > footer, body > .skip-link");
-    const wide = window.matchMedia("not all and (max-width: 800px)");
-    const shut = () => setOpen(false);
+    const shut = () => setMenu("closing");
     const onKey = (e: KeyboardEvent) => {
       if (e.key !== "Escape") return;
-      setOpen(false);
+      shut();
       buttonRef.current?.focus();
     };
     behind.forEach((el) => { el.inert = true; });
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     window.addEventListener("popstate", shut);
-    wide.addEventListener("change", shut);
     return () => {
       behind.forEach((el) => { el.inert = false; });
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("popstate", shut);
-      wide.removeEventListener("change", shut);
     };
   }, [open]);
 
   return (
-    <header className={open ? `${styles.header} ${styles.open}` : styles.header}>
+    <header className={menu === "closed" ? styles.header : `${styles.header} ${styles[menu]}`}>
       <Link href="/" className={styles.name} aria-label="Home" onClick={close}>
         <Image
           src="/wylogo-transparent.png"
@@ -68,14 +76,19 @@ export default function Nav({ email, resume, location }: Props) {
         className={styles.toggle}
         aria-expanded={open}
         aria-controls="main-menu"
-        onClick={() => setOpen((o) => !o)}
+        onClick={() => setMenu(open ? "closing" : "open")}
       >
         {open ? "Close" : "Menu"}
         <span className={styles.lines} aria-hidden="true" />
       </button>
 
       <nav id="main-menu" aria-label="Main" className={styles.nav}>
-        <div className={styles.panel}>
+        <div
+          className={styles.panel}
+          onTransitionEnd={(e) => {
+            if (e.target === e.currentTarget) setMenu((m) => (m === "closing" ? "closed" : m));
+          }}
+        >
           <ul className={styles.list}>
             {links.map((l, i) => (
               <li key={l.href}>

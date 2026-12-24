@@ -45,8 +45,9 @@
     align-items: center;
     min-height: 44px;
     color: var(--text);
+    transition: none; /* no color fade when a phone turns to landscape */
   }
-  .link:hover { color: var(--accent); }
+  .link:hover { color: var(--accent); transition: color var(--duration) var(--ease); }
   .link[aria-current] { color: var(--accent); font-weight: 700; }
 
   .contact {
@@ -129,9 +130,9 @@
     inset: var(--header-height) 0 0;
     overflow: hidden;
     visibility: hidden;
-    transition: visibility 0s linear var(--close-time);
   }
-  .open .nav { visibility: visible; transition-delay: 0s; }
+  .open .nav { visibility: visible; }
+  .closing .nav { transition: visibility 0s linear var(--close-time); }
 
   .panel {
     display: flex;
@@ -142,8 +143,8 @@
     background: var(--accent);
     color: var(--on-accent);
     transform: translateY(-101%);
-    transition: transform var(--close-time) var(--close-ease);
   }
+  .closing .panel { transition: transform var(--close-time) var(--close-ease); }
   .open .panel { transform: none; transition: transform var(--open-time) var(--open-ease); }
 
   .list {
@@ -156,8 +157,8 @@
   .list li {
     opacity: 0;
     transform: translateY(-14px);
-    transition: opacity 0s linear var(--close-time), transform 0s linear var(--close-time);
   }
+  .closing .list li { transition: opacity 0s linear var(--close-time), transform 0s linear var(--close-time); }
   .open .list li {
     opacity: 1;
     transform: none;
@@ -226,7 +227,7 @@
 }
 
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) {
-  .nav,
-  .list li,
+  .closing .nav,
+  .closing .list li,
   .open .list li:nth-child(n) { transition-delay: 0s; }
 }
