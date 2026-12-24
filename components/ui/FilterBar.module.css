@@ -63,6 +63,13 @@
 .bar[data-more-left]::before,
 .bar[data-more-right]::after { opacity: 1; }
 
+/* Wide screens: a closed box, with the filters sharing the full width */
+@media not all and (max-width: 800px) {
+  .bar { border: 2px solid var(--text); }
+  .option { flex: 1 0 auto; justify-content: center; }
+  .option + .option { border-left: 1px solid var(--border); }
+}
+
 @media (max-width: 800px) {
   .bar {
     top: var(--header-height); /* sits right under the phone header */
