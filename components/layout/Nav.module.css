@@ -61,6 +61,12 @@
 /* Phones and small tablets: header stays put, red sheet drops from under it */
 @media (max-width: 800px) {
   .header {
+    /* Menu speed. Change these to make it faster or slower. */
+    --open-time: 500ms;
+    --close-time: 460ms;
+    --open-ease: cubic-bezier(0.32, 0.72, 0, 1);    /* arrives, then settles */
+    --close-ease: cubic-bezier(0.4, 0, 0.3, 1);   /* eases away, no snap */
+
     position: sticky;
     top: 0;
     z-index: 50;
@@ -110,7 +116,7 @@
     width: 100%;
     height: 2px;
     background: currentColor;
-    transition: transform 180ms var(--ease);
+    transition: transform 280ms var(--close-ease);
   }
   .lines::before { top: 1px; }
   .lines::after { top: 9px; }
@@ -123,7 +129,7 @@
     inset: var(--header-height) 0 0;
     overflow: hidden;
     visibility: hidden;
-    transition: visibility 0s linear 240ms;
+    transition: visibility 0s linear var(--close-time);
   }
   .open .nav { visibility: visible; transition-delay: 0s; }
 
@@ -136,25 +142,31 @@
     background: var(--accent);
     color: var(--on-accent);
     transform: translateY(-101%);
-    transition: transform 240ms var(--ease);
+    transition: transform var(--close-time) var(--close-ease);
   }
-  .open .panel { transform: none; }
+  .open .panel { transform: none; transition: transform var(--open-time) var(--open-ease); }
 
   .list {
     margin-top: var(--space-4);
     border-top: 1px solid rgb(255 255 255 / 0.35);
   }
 
+  /* Links fade in one after another on open. On close they stay put and leave
+     with the sheet, then reset once it is out of sight. */
   .list li {
     opacity: 0;
     transform: translateY(-14px);
-    transition: opacity 180ms var(--ease), transform 220ms var(--ease);
+    transition: opacity 0s linear var(--close-time), transform 0s linear var(--close-time);
   }
-  .open .list li { opacity: 1; transform: none; }
-  .open .list li:nth-child(1) { transition-delay: 60ms; }
-  .open .list li:nth-child(2) { transition-delay: 85ms; }
-  .open .list li:nth-child(3) { transition-delay: 110ms; }
-  .open .list li:nth-child(4) { transition-delay: 135ms; }
+  .open .list li {
+    opacity: 1;
+    transform: none;
+    transition: opacity 260ms linear, transform 340ms var(--open-ease);
+  }
+  .open .list li:nth-child(1) { transition-delay: 80ms; }
+  .open .list li:nth-child(2) { transition-delay: 120ms; }
+  .open .list li:nth-child(3) { transition-delay: 160ms; }
+  .open .list li:nth-child(4) { transition-delay: 200ms; }
 
   .link {
     display: flex;
@@ -215,5 +227,6 @@
 
 @media (max-width: 800px) and (prefers-reduced-motion: reduce) {
   .nav,
+  .list li,
   .open .list li:nth-child(n) { transition-delay: 0s; }
 }
