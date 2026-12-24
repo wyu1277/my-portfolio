@@ -3,6 +3,7 @@
 import { useState } from "react";
 import type { CSSProperties } from "react";
 import ImageFrame from "@/components/ui/ImageFrame";
+import FilterBar from "@/components/ui/FilterBar";
 import VideoGrid from "./VideoGrid";
 import ProjectCard from "@/components/work/ProjectCard";
 import type { CreativeItem, Group } from "@/data/creative";
@@ -67,8 +68,18 @@ export default function CreativeGallery({
 }) {
   const [filter, setFilter] = useState<Filter>("All");
 
+  const inFilter = (key: Group | "campaigns", f: Filter) => f === "All" || filterFor[key] === f;
+  const options = filters
+    .map((name) => ({
+      name,
+      count:
+        allItems.filter((i) => inFilter(i.group, name)).length +
+        (inFilter("campaigns", name) ? campaigns.length : 0),
+    }))
+    .filter((o) => o.name === "All" || o.count > 0);
+
   const visible = sections
-    .filter((s) => filter === "All" || filterFor[s.key] === filter)
+    .filter((s) => inFilter(s.key, filter))
     .map((s) => ({
       ...s,
       items: s.key === "campaigns" ? [] : allItems.filter((i) => i.group === s.key),
@@ -77,19 +88,7 @@ export default function CreativeGallery({
 
   return (
     <>
-      <div className={styles.filters} role="group" aria-label="Filter creative work">
-        {filters.map((f) => (
-          <button
-            key={f}
-            type="button"
-            className={filter === f ? `${styles.chip} ${styles.chipOn}` : styles.chip}
-            aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+      <FilterBar label="Filter creative work" options={options} value={filter} onChange={setFilter} />
       <p className={styles.srOnly} aria-live="polite">
         {visible.length} {visible.length === 1 ? "section" : "sections"} shown
       </p>

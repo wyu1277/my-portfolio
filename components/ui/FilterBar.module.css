@@ -1,0 +1,72 @@
+.bar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-top: 1px solid var(--text);
+  border-bottom: 2px solid var(--text);
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.strip::-webkit-scrollbar { display: none; }
+
+.option {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 0.4375rem;
+  min-height: 52px;
+  padding: 0 var(--space-6);
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  white-space: nowrap;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--duration) linear;
+}
+.option:active { background: var(--accent-tint); }
+.option[aria-pressed="true"] { background: var(--accent); color: var(--on-accent); }
+@media (hover: hover) {
+  .option:not([aria-pressed="true"]):hover { background: var(--accent-tint); color: var(--accent-hover); }
+}
+
+/* Drawn inside the button, because the row would cut off an outside ring */
+.option:focus-visible { outline-offset: -4px; }
+.option[aria-pressed="true"]:focus-visible { outline-color: var(--white); }
+
+.count { font-size: var(--text-sm); font-weight: 400; }
+
+/* Edge fades: there is more to slide to */
+.bar::before,
+.bar::after {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  z-index: 1;
+  width: 36px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration) linear;
+}
+.bar::before { left: 0; background: linear-gradient(to left, rgb(255 255 255 / 0), var(--bg)); }
+.bar::after { right: 0; background: linear-gradient(to right, rgb(255 255 255 / 0), var(--bg)); }
+.bar[data-more-left]::before,
+.bar[data-more-right]::after { opacity: 1; }
+
+@media (max-width: 800px) {
+  .bar {
+    top: var(--header-height); /* sits right under the phone header */
+    margin-inline: calc(var(--gutter) * -1);
+  }
+  .option { padding: 0 var(--space-4); }
+}

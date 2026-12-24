@@ -1,20 +1,6 @@
-.filters { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-12); }
-
-.chip {
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-.chipOn { border-color: var(--accent); background: var(--accent-tint); color: var(--red-700); font-weight: 700; }
-
 .section { border-top: 1px solid var(--border); padding: var(--space-12) 0 var(--space-8); }
+/* The filter bar already draws the line above the first section */
+.section:first-of-type { border-top: 0; }
 .sub { margin: var(--space-2) 0 var(--space-12); color: var(--text-muted); }
 
 .grid {

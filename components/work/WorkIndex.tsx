@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import FilterBar from "@/components/ui/FilterBar";
 import ProjectCard from "./ProjectCard";
 import type { Category, Discipline, Project } from "@/data/projects";
 import styles from "./WorkIndex.module.css";
@@ -16,13 +17,14 @@ const sections: { category: Category; title: string; sub: string }[] = [
 
 export default function WorkIndex({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const filters = allFilters.filter(
-    (f) => f === "All" || projects.some((p) => p.published && p.disciplines.includes(f as Discipline)),
-  );
+  const published = projects.filter((p) => p.published);
+  const matching = (f: Filter) =>
+    f === "All" ? published : published.filter((p) => p.disciplines.includes(f as Discipline));
+  const options = allFilters
+    .map((name) => ({ name, count: matching(name).length }))
+    .filter((o) => o.name === "All" || o.count > 0);
 
-  const visible = projects.filter(
-    (p) => p.published && (filter === "All" || p.disciplines.includes(filter as Discipline)),
-  );
+  const visible = matching(filter);
 
   const renderSection = (s: (typeof sections)[number]) => {
     const items = visible.filter((p) => p.category === s.category);
@@ -45,19 +47,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
 
   return (
     <>
-      <div className={styles.filters} role="group" aria-label="Filter projects">
-        {filters.map((f) => (
-          <button
-            key={f}
-            type="button"
-            className={filter === f ? `${styles.chip} ${styles.chipOn}` : styles.chip}
-            aria-pressed={filter === f}
-            onClick={() => setFilter(f)}
-          >
-            {f}
-          </button>
-        ))}
-      </div>
+      <FilterBar label="Filter projects" options={options} value={filter} onChange={setFilter} />
       <p className={styles.srOnly} aria-live="polite">
         {visible.length} {visible.length === 1 ? "project" : "projects"} shown
       </p>

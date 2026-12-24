@@ -1,19 +1,3 @@
-.filters { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-12); }
-
-.chip {
-  min-height: 44px;
-  padding: 0 var(--space-6);
-  border: 1px solid var(--line-strong);
-  border-radius: var(--radius-pill);
-  background: var(--white);
-  color: var(--text);
-  font: inherit;
-  font-size: var(--text-sm);
-  cursor: pointer;
-}
-.chip:hover { border-color: var(--accent); color: var(--accent); }
-.chipOn { border-color: var(--accent); background: var(--accent-tint); color: var(--red-700); font-weight: 700; }
-
 .section {
   display: grid;
   grid-template-columns: 220px 1fr;
@@ -21,6 +5,8 @@
   padding: var(--space-16) 0;
   border-top: 1px solid var(--border);
 }
+/* The filter bar already draws the line above the first section */
+.section:first-of-type { border-top: 0; }
 .num { margin: 0; color: var(--accent); font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
 .sectionTitle { margin-top: var(--space-3); font-size: var(--text-xl); }
 .note { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: var(--text-sm); }
