@@ -1,14 +1,19 @@
-export type CaseOption = { label: string; name?: string; note: string; chosen?: boolean; image?: string; imageAlt?: string };
-export type CaseDecision = { title: string; body: string; imageLabel: string; image?: string; imageAlt?: string; image2?: string; image2Alt?: string };
-export type CaseItem = { label: string; caption: string; image?: string; imageAlt?: string };
+import type { Picture } from "@/lib/files";
+
+// The shape of a case study page. The words and images live in content/projects.
+// A "?" means the section is optional and is skipped when empty.
+
+export type CaseOption = { label: string; name?: string; note: string; chosen?: boolean; image?: Picture; imageAlt?: string };
+export type CaseDecision = { title: string; body: string; imageLabel: string; image?: Picture; imageAlt?: string; image2?: Picture; image2Alt?: string };
+export type CaseItem = { label: string; caption: string; image?: Picture; imageAlt?: string };
 export type CaseTable = { headings: string[]; rows: string[][] };
-export type GalleryItem = { title: string; caption: string; size: "third" | "half" | "full"; image?: string; alt?: string };
+export type GalleryItem = { title: string; caption: string; size: "third" | "half" | "full"; image?: Picture; alt?: string };
 export type ComparisonPair = {
   label: string;
   caption: string;
-  designImage?: string;
+  designImage?: Picture;
   designAlt?: string;
-  liveImage?: string;
+  liveImage?: Picture;
   liveAlt?: string;
 };
 
@@ -18,7 +23,7 @@ export type CaseStudy = {
   timeline: string;
   tools: string;
   heroLabel: string;
-  hero?: string;
+  hero?: Picture;
   heroAlt?: string;
   brief: { paragraphs: string[]; constraint?: string };
   problem?: { title: string; intro: string; table?: CaseTable; text: string };

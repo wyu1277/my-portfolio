@@ -61,14 +61,14 @@
 }
 .dialog[open] {
   display: flex;
-  align-items: center;
-  justify-content: center;
+  overflow-y: auto;
 }
 .dialog::backdrop { background: transparent; }
 .dialog :focus-visible { outline: 3px solid var(--white); outline-offset: 2px; }
 
 .close {
-  position: absolute;
+  position: fixed;
+  z-index: 1;
   top: var(--space-4);
   right: var(--space-4);
   min-height: 44px;
@@ -83,34 +83,47 @@
 }
 .close:hover { background: var(--accent-tint); }
 
-.stage { display: flex; flex-direction: column; align-items: center; max-width: 100%; }
-.playerWrap { position: relative; line-height: 0; }
+/* margin: auto centers the player, and still lets you scroll to all of it on short screens */
+.stage { display: flex; flex-direction: column; align-items: center; max-width: 100%; margin: auto; }
 .player {
   display: block;
-  width: min(92vw, calc(min(78dvh, 720px) * (var(--ratio, 1))));
+  width: min(100%, 92vw, calc(min(68dvh, 720px) * (var(--ratio, 1))));
   height: auto;
   background: #000;
 }
-.soundOff {
-  position: absolute;
-  top: var(--space-4);
-  left: var(--space-4);
+.info { max-width: 36rem; text-align: center; }
+.playerName { margin: var(--space-4) 0 0; font-size: var(--text-lg); font-weight: 700; }
+.playerMeta { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: var(--text-sm); }
+.sound {
   display: inline-flex;
   align-items: center;
   gap: var(--space-2);
-  padding: var(--space-1) var(--space-4) var(--space-1) var(--space-2);
-  border-radius: var(--radius-pill);
-  background: rgba(30, 27, 27, 0.8);
+  margin-top: var(--space-3);
+  padding: 0 var(--space-4);
+  border: 1px solid var(--white);
+  border-radius: var(--radius-sm);
+  background: transparent;
   color: var(--white);
+  font: inherit;
   font-size: var(--text-sm);
   font-weight: 700;
-  line-height: var(--leading-snug);
-  pointer-events: none;
+  cursor: pointer;
 }
-.playerName { margin: var(--space-4) 0 0; font-size: var(--text-lg); font-weight: 700; }
-.playerHint { margin: 0; color: rgba(255, 255, 255, 0.78); font-size: var(--text-sm); }
+.sound:hover { background: var(--white); color: var(--text); }
+.description { font-size: var(--text-sm); }
+.description summary { padding: var(--space-3); cursor: pointer; }
+.description p { margin: 0; text-align: left; }
 
 @media (max-width: 800px) {
   .grid { grid-template-columns: 1fr; }
+  .dialog { padding: 5rem var(--space-4) var(--space-4); }
+}
+
+/* A phone held sideways: video on the left, details on the right */
+@media (max-height: 500px) and (orientation: landscape) {
   .dialog { padding: var(--space-4); }
+  .stage { flex-direction: row; gap: var(--space-6); }
+  .player { flex: none; width: min(60vw, calc((100dvh - 2rem) * (var(--ratio, 1)))); }
+  .info { padding-top: 3rem; text-align: left; }
+  .description summary { padding-inline: 0; }
 }

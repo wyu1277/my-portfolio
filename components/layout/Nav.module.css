@@ -231,3 +231,10 @@
   .closing .list li,
   .open .list li:nth-child(n) { transition-delay: 0s; }
 }
+
+/* Windows high contrast mode drops background colors: redraw the icon and current page */
+@media (max-width: 800px) and (forced-colors: active) {
+  .lines::before,
+  .lines::after { background: ButtonText; forced-color-adjust: none; }
+  .link[aria-current] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

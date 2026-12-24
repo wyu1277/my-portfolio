@@ -17,7 +17,7 @@ function Tile({ tile }: { tile: CampaignTile }) {
         label={tile.label}
         ratio={tile.ratio}
         shadow="ink"
-        sizes="(max-width: 800px) 100vw, 40vw"
+        sizes="(max-width: 800px) 90vw, 385px"
       />
       <p className={styles.tileName}>{tile.name}</p>
       {tile.caption && <p className={styles.tileCaption}>{tile.caption}</p>}
@@ -25,6 +25,7 @@ function Tile({ tile }: { tile: CampaignTile }) {
   );
 }
 
+/** A campaign page: brief, the work grouped by format, and a reflection. */
 export default function CampaignStudy({ project, study, next }: Props) {
   const sections: { title: string; note?: string; body: ReactNode }[] = [];
 
@@ -93,7 +94,8 @@ export default function CampaignStudy({ project, study, next }: Props) {
           label={study.heroLabel}
           ratio="16 / 8"
           shadow="ink"
-          sizes="100vw"
+          sizes="(max-width: 1155px) 90vw, 1040px"
+          eager
         />
 
         <div className={base.sections}>

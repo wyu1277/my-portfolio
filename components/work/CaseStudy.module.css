@@ -1,5 +1,5 @@
 .header { padding: var(--space-16) 0 var(--space-12); }
-.back { display: inline-block; margin-bottom: var(--space-8); font-size: var(--text-sm); text-decoration: none; }
+.back { display: inline-block; margin: -0.7rem 0 1.3rem; padding: 0.7rem 0; font-size: var(--text-sm); text-decoration: none; }
 .category {
   margin: 0 0 var(--space-4);
   color: var(--accent);
@@ -20,7 +20,7 @@
   border-top: 1px solid var(--border);
 }
 .meta dt { margin-bottom: var(--space-1); color: var(--text-muted); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.meta dd { margin: 0; font-size: var(--text-sm); }
+.meta dd { margin: 0; overflow-wrap: anywhere; font-size: var(--text-sm); }
 
 .sections { margin-top: var(--space-16); }
 .section {
@@ -63,14 +63,15 @@
 .outcomeHead { margin-bottom: var(--space-3); font-size: var(--text-xl); }
 
 .next { display: block; padding: var(--space-16) clamp(1.25rem, 5vw, 4rem); background: var(--accent); color: var(--on-accent); text-decoration: none; }
+.next:focus-visible { outline-color: var(--white); outline-offset: -8px; } /* the usual red ring vanishes on red */
 .next:hover { background: var(--accent-hover); color: var(--on-accent); }
-.nextInner { display: flex; align-items: center; justify-content: space-between; max-width: 66rem; margin: 0 auto; }
+.nextInner { display: flex; gap: var(--space-4); align-items: center; justify-content: space-between; max-width: 66rem; margin: 0 auto; }
 .nextLabel { display: block; margin-bottom: var(--space-2); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.nextTitle { display: block; font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
+.nextTitle { display: block; overflow-wrap: anywhere; font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
 .nextArrow { font-size: 3rem; }
 
 @media (max-width: 800px) {
-  .meta { grid-template-columns: 1fr 1fr; }
+  .meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }
   .section { grid-template-columns: 1fr; gap: var(--space-6); }
   .options, .tiles, .tilesThree, .pair, .outcome { grid-template-columns: 1fr; }
   .decision, .flip { grid-template-columns: 1fr; gap: var(--space-6); }

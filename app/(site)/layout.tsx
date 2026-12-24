@@ -14,11 +14,14 @@ const bricolage = Bricolage_Grotesque({
 export const metadata: Metadata = {
   title: { default: "WHYDesigns: Designer + front-end developer", template: "%s | WHYDesigns" },
   metadataBase: new URL(SITE_URL),
+  // Tells search engines the official address of each page.
+  alternates: { canonical: "./" },
   description: "Designer and front-end developer in New York. Why first, design second.",
   openGraph: { type: "website", siteName: "WHYDesigns", locale: "en_US" },
   twitter: { card: "summary_large_image" },
 };
 
+/** Wraps every public page. The Keystatic editor has its own layout. */
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const site = await getSite();
   return (

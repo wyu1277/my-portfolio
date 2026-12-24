@@ -1,24 +1,20 @@
-import fs from "node:fs";
-import path from "node:path";
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
 import type { Category, Discipline, Project } from "@/data/projects";
 import type { CaseStudy, ComparisonPair } from "@/data/case-studies";
 import type { CampaignStudy } from "@/data/campaigns";
+import { publicImage } from "./files";
 
 const reader = createReader(process.cwd(), config);
 
-// Keystatic may hand back a full path, "slug/file.jpg", or just "file.jpg".
-// This checks the real files and returns whichever address works.
-function imageSrc(slug: string, value: string | null | undefined) {
-  if (!value) return undefined;
-  if (value.startsWith("http")) return value;
-  const clean = value.replace(/^\/+/, "");
-  const candidates = [clean, `images/projects/${clean}`, `images/projects/${slug}/${clean}`];
-  const found = candidates.find((c) => fs.existsSync(path.join(process.cwd(), "public", c)));
-  return `/${found ?? candidates[2]}`;
-}
+/** Finds an uploaded project image, wherever Keystatic saved it. */
+const projectImage = (slug: string, value: string | null | undefined) =>
+  publicImage(value, "images/projects", `images/projects/${slug}`);
 
+/**
+ * Every project, including unpublished ones, in sort order.
+ * Pages must filter on `published` before showing anything.
+ */
 export async function getProjects(): Promise<Project[]> {
   const entries = await reader.collections.projects.all();
   return entries
@@ -35,12 +31,13 @@ export async function getProjects(): Promise<Project[]> {
       wide: entry.wide,
       homeOrder: entry.homeOrder ?? undefined,
       sortOrder: entry.sortOrder ?? 999,
-      thumbnail: imageSrc(slug, entry.thumbnail),
+      thumbnail: projectImage(slug, entry.thumbnail),
       thumbnailAlt: entry.thumbnailAlt || undefined,
     }))
     .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
 }
 
+/** Up to three published projects for the Home page, in home order. */
 export async function getFeatured(): Promise<Project[]> {
   const all = await getProjects();
   return all
@@ -49,12 +46,17 @@ export async function getFeatured(): Promise<Project[]> {
     .slice(0, 3);
 }
 
+/** Campaigns use a simpler template than product and web projects. */
 export type StudyResult =
   | { kind: "case"; study: CaseStudy }
   | { kind: "campaign"; study: CampaignStudy };
 
 type TileEntry = { name: string; caption: string; ratio: string; image: string | null; alt: string };
 
+/**
+ * The full case study for one project, or null if it has no brief yet.
+ * Empty optional sections come back as undefined, and the page skips them.
+ */
 export async function getStudy(slug: string): Promise<StudyResult | null> {
   const e = await reader.collections.projects.read(slug);
   if (!e || !e.briefText.trim()) return null;
@@ -70,7 +72,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
       name: t.name,
       caption: t.caption,
       ratio: t.ratio,
-      image: imageSrc(slug, t.image),
+      image: projectImage(slug, t.image),
       alt: t.alt || undefined,
     });
     const study: CampaignStudy = {
@@ -79,7 +81,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
       timeline: e.timeline,
       formats: e.tools,
       heroLabel: "Hero image",
-      hero: imageSrc(slug, e.heroImage),
+      hero: projectImage(slug, e.heroImage),
       heroAlt: e.heroAlt || undefined,
       brief,
       groups: e.groups.map((g) => ({ title: g.title, columns: g.columns, tiles: g.tiles.map(tile) })),
@@ -92,17 +94,17 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
   const pairs: ComparisonPair[] = e.comparisons.map((c) => ({
     label: c.label,
     caption: c.caption,
-    designImage: imageSrc(slug, c.designImage),
+    designImage: projectImage(slug, c.designImage),
     designAlt: c.designAlt || undefined,
-    liveImage: imageSrc(slug, c.liveImage),
+    liveImage: projectImage(slug, c.liveImage),
     liveAlt: c.liveAlt || undefined,
   }));
   if (pairs.length === 0 && (e.designImage || e.liveImage)) {
     pairs.push({
       label: "",
       caption: "",
-      designImage: imageSrc(slug, e.designImage),
-      liveImage: imageSrc(slug, e.liveImage),
+      designImage: projectImage(slug, e.designImage),
+      liveImage: projectImage(slug, e.liveImage),
     });
   }
 
@@ -112,7 +114,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
     timeline: e.timeline,
     tools: e.tools,
     heroLabel: "Hero image",
-    hero: imageSrc(slug, e.heroImage),
+    hero: projectImage(slug, e.heroImage),
     heroAlt: e.heroAlt || undefined,
     brief,
     problem:
@@ -140,7 +142,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
               name: o.name || undefined,
               note: o.note,
               chosen: o.chosen,
-              image: imageSrc(slug, o.image),
+              image: projectImage(slug, o.image),
               imageAlt: o.imageAlt || undefined,
             })),
             afterReviewLabel: e.afterReviewLabel || "What changed after review",
@@ -153,9 +155,9 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
             title: d.title,
             body: d.body,
             imageLabel: `Image: ${d.title}`,
-            image: imageSrc(slug, d.image),
+            image: projectImage(slug, d.image),
             imageAlt: d.imageAlt || undefined,
-            image2: imageSrc(slug, d.image2),
+            image2: projectImage(slug, d.image2),
             image2Alt: d.image2Alt || undefined,
           }))
         : undefined,
@@ -167,7 +169,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
             title: g.title,
             caption: g.caption,
             size: g.size,
-            image: imageSrc(slug, g.image),
+            image: projectImage(slug, g.image),
             alt: g.alt || undefined,
           }))
         : undefined,
@@ -179,7 +181,7 @@ export async function getStudy(slug: string): Promise<StudyResult | null> {
             items: e.components.map((c) => ({
               label: c.label,
               caption: c.caption,
-              image: imageSrc(slug, c.image),
+              image: projectImage(slug, c.image),
               imageAlt: c.imageAlt || undefined,
             })),
           }

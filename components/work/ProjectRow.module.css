@@ -30,7 +30,7 @@
 .title a { color: var(--text); text-decoration: none; }
 .title a:hover { color: var(--accent); }
 .summary { margin: var(--space-4) 0 var(--space-6); color: var(--text-muted); max-width: 26rem; }
-.more { font-weight: 700; }
+.more { display: inline-block; margin-block: -0.7rem; padding-block: 0.7rem; font-weight: 700; } /* easy to tap */
 
 @media (max-width: 800px) {
   .row, .flip { grid-template-columns: 1fr; gap: var(--space-8); margin-bottom: var(--space-16); }

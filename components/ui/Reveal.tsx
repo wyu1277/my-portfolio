@@ -3,6 +3,10 @@
 import { useEffect, useRef, type ReactNode } from "react";
 import styles from "./Reveal.module.css";
 
+/**
+ * Fades and scales content in the first time it scrolls into view. Without JavaScript,
+ * or with reduced motion turned on, the content is simply visible.
+ */
 export default function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null);
 

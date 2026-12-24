@@ -45,7 +45,9 @@ export default async function Home() {
               alt="WHYDesigns logo: a handwritten w and y joined by a pencil"
               width={848}
               height={750}
-              priority
+              sizes="(max-width: 800px) 280px, 350px"
+              loading="eager"
+              fetchPriority="high"
               className={styles.logo}
             />
           </div>

@@ -4,6 +4,8 @@ const nextConfig: NextConfig = {
   images: {
     // Open images in a browser tab instead of downloading them.
     contentDispositionType: "inline",
+    // Keep resized images for 31 days instead of 4 hours, so visitors rarely wait for a resize.
+    minimumCacheTTL: 60 * 60 * 24 * 31,
   },
   async redirects() {
     // Addresses from the previous site, so old links and bookmarks keep working.

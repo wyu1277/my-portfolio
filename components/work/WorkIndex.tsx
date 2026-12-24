@@ -6,6 +6,7 @@ import ProjectCard from "./ProjectCard";
 import type { Category, Discipline, Project } from "@/data/projects";
 import styles from "./WorkIndex.module.css";
 
+// A filter with no matching projects is hidden.
 const allFilters = ["All", "Design", "Development", "Systems", "Campaigns"] as const;
 type Filter = (typeof allFilters)[number];
 
@@ -15,6 +16,7 @@ const sections: { category: Category; title: string; sub: string }[] = [
   { category: "systems", title: "Systems", sub: "The work that keeps a store usable and trusted." },
 ];
 
+/** The Work page: filter bar, then projects grouped by category. */
 export default function WorkIndex({ projects }: { projects: Project[] }) {
   const [filter, setFilter] = useState<Filter>("All");
   const published = projects.filter((p) => p.published);
@@ -26,6 +28,9 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
 
   const visible = matching(filter);
 
+  // The first card is on screen when the page opens, so its image should not wait.
+  const first = visible.find((p) => p.wide) ?? visible[0];
+
   const renderSection = (s: (typeof sections)[number]) => {
     const items = visible.filter((p) => p.category === s.category);
     if (items.length === 0) return null;
@@ -34,11 +39,11 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
         <h2 id={`${s.category}-heading`}>{s.title}</h2>
         <p className={styles.sub}>{s.sub}</p>
         {items.filter((p) => p.wide).map((p) => (
-          <ProjectCard key={p.slug} project={p} wide />
+          <ProjectCard key={p.slug} project={p} wide eager={p === first} />
         ))}
         <div className={styles.grid}>
           {items.filter((p) => !p.wide).map((p) => (
-            <ProjectCard key={p.slug} project={p} />
+            <ProjectCard key={p.slug} project={p} eager={p === first} />
           ))}
         </div>
       </section>
@@ -52,9 +57,7 @@ export default function WorkIndex({ projects }: { projects: Project[] }) {
         {visible.length} {visible.length === 1 ? "project" : "projects"} shown
       </p>
 
-      {renderSection(sections[0])}
-      {renderSection(sections[1])}
-      {renderSection(sections[2])}
+      {sections.map(renderSection)}
 
       {visible.length === 0 && (
         <p className={styles.empty}>No projects match this filter yet.</p>

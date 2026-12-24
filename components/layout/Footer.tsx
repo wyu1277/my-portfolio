@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/site";
 import styles from "./Footer.module.css";
 
+/** Contact links and name at the bottom of every page. */
 export default async function Footer() {
   const site = await getSite();
   return (

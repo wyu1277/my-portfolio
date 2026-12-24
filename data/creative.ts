@@ -1,3 +1,7 @@
+import type { Picture } from "@/lib/files";
+
+// The shape of one piece on the Creative page. The pieces live in content/creative.
+
 export type Group = "email" | "video" | "hero" | "graphic";
 
 export type CreativeItem = {
@@ -7,10 +11,10 @@ export type CreativeItem = {
   meta: string; // small line under the title
   label: string; // shown in the placeholder
   ratio: string; // e.g. "3 / 4"
-  image?: string;
-  alt?: string;
+  image?: Picture;
+  alt?: string; // describes the image, or what happens in the video
   video?: string;
-  poster?: string;
+  poster?: Picture;
   captions?: string;
   note?: string; // longer text, used by the functional graphics feature
 };

@@ -49,7 +49,8 @@ export default async function AboutPage() {
             ratio="4 / 5"
             fit="cover"
             zoom={false}
-            sizes="(max-width: 800px) 100vw, 40vw"
+            sizes="(max-width: 800px) 90vw, 445px"
+            eager
           />
         </section>
 

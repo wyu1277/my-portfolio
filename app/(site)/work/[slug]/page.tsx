@@ -6,6 +6,7 @@ import { getProjects, getStudy } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
+// Only published projects with a written brief get a page. Everything else is a 404.
 async function available() {
   return (await getProjects()).filter((p) => p.published && p.hasStudy);
 }
@@ -26,7 +27,18 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
       siteName: "WHYDesigns",
       title: project.title,
       description: project.summary,
-      ...(project.thumbnail ? { images: [project.thumbnail] } : {}),
+      ...(project.thumbnail
+        ? {
+            images: [
+              {
+                url: project.thumbnail.src,
+                width: project.thumbnail.width,
+                height: project.thumbnail.height,
+                alt: project.thumbnailAlt || project.title,
+              },
+            ],
+          }
+        : {}),
     },
   };
 }

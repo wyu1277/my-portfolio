@@ -77,3 +77,8 @@
   }
   .option { padding: 0 var(--space-4); }
 }
+
+/* Windows high contrast mode drops background colors, so mark the choice its way */
+@media (forced-colors: active) {
+  .option[aria-pressed="true"] { background: Highlight; color: HighlightText; forced-color-adjust: none; }
+}

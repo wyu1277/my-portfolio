@@ -1,6 +1,6 @@
-/* Portfolio design tokens: red and white
-   Drop into src/app/globals.css (or import it there).
-   Replace --red-500 with the exact hex from your logo, then re-check contrast. */
+/* Design tokens and base styles for the whole site.
+   Change a color or size here and it updates everywhere. After changing a color,
+   re-check contrast: 4.5:1 for text, 3:1 for outlines and icons. */
 
 :root {
   /* Color: base palette */
@@ -100,6 +100,7 @@ h1, h2, h3 {
   font-weight: 700;
   line-height: var(--leading-tight);
   letter-spacing: -0.02em;
+  overflow-wrap: break-word; /* long words wrap at large text sizes */
 }
 h1 { font-size: var(--text-3xl); }
 h2 { font-size: var(--text-2xl); }

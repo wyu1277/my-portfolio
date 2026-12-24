@@ -1,7 +1,6 @@
-import fs from "node:fs";
-import path from "node:path";
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
+import { publicFile } from "./files";
 
 // The live address. Used for shared links and the sitemap.
 export const SITE_URL = "https://www.whydesigns.co";
@@ -15,17 +14,7 @@ const DEFAULTS = {
   location: "New York",
 };
 
-// Keystatic may hand back a full path or just a file name.
-// This checks the real file and returns an address that works, or nothing.
-function fileSrc(value: string | null | undefined) {
-  if (!value) return undefined;
-  if (value.startsWith("http")) return value;
-  const clean = value.replace(/^\/+/, "");
-  const candidates = [clean, `files/${clean}`];
-  const found = candidates.find((c) => fs.existsSync(path.join(process.cwd(), "public", c)));
-  return found ? `/${found}` : undefined;
-}
-
+/** Name, email, LinkedIn, location, and resume, used across the whole site. */
 export async function getSite() {
   const s = await reader.singletons.siteSettings.read();
   return {
@@ -33,6 +22,6 @@ export async function getSite() {
     email: s?.email || DEFAULTS.email,
     linkedin: s?.linkedin || "",
     location: s?.location || DEFAULTS.location,
-    resume: fileSrc(s?.resume),
+    resume: publicFile(s?.resume, "files"),
   };
 }

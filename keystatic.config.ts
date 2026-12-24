@@ -1,5 +1,9 @@
 import { config, fields, collection, singleton } from "@keystatic/core";
 
+// The forms in the editor at localhost:3000/keystatic.
+// Renaming or removing a field here also means updating the files in content/ and lib/.
+
+// An image upload for a project page.
 const photo = (label: string) =>
   fields.image({
     label,
@@ -11,6 +15,7 @@ const photo = (label: string) =>
 // Text fields drawn by the RichText component.
 const richHint = "Blank line = new paragraph. **words** = bold. [words](https://address) = link.";
 
+// The shape of the gray box shown until an image is uploaded.
 const shape = () =>
   fields.select({
     label: "Shape",
@@ -24,6 +29,7 @@ const shape = () =>
     defaultValue: "4 / 3",
   });
 
+// A list of captioned images, used for campaign pages.
 const tiles = (label: string) =>
   fields.array(
     fields.object({
@@ -37,9 +43,11 @@ const tiles = (label: string) =>
   );
 
 export default config({
+  // Saves to files on this computer. Commit and push to update the live site.
   storage: { kind: "local" },
 
-    singletons: {
+  // One form each: single pages and settings.
+  singletons: {
     creativePage: singleton({
       label: "Creative page",
       path: "content/creative-page",
@@ -127,8 +135,9 @@ export default config({
     }),
   },
 
+  // Lists you can add to: creative pieces and projects.
   collections: {
-        creative: collection({
+    creative: collection({
       label: "Creative items",
       slugField: "title",
       path: "content/creative/*",
@@ -169,8 +178,10 @@ export default config({
           publicPath: "/images/creative/",
         }),
         alt: fields.text({
-          label: "Image description",
-          description: "Describe what the image shows, for screen readers.",
+          label: "Image or video description",
+          multiline: true,
+          description:
+            "Image: describe what it shows. Video: describe what happens and include the words on screen. It appears under the player.",
         }),
         video: fields.file({
           label: "Video (MP4)",
@@ -259,7 +270,7 @@ export default config({
         thumbnail: photo("Thumbnail"),
         thumbnailAlt: fields.text({
           label: "Thumbnail description",
-          description: "Describe the image for screen readers. Leave empty if it is purely decorative.",
+          description: "Describes the picture when the project is shared on social media.",
         }),
 
         // ---- Page header (both layouts) ----

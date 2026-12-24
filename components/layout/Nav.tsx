@@ -16,6 +16,10 @@ const links = [
 // Email, resume, and location come from Site settings in Keystatic.
 type Props = { email?: string; resume?: string; location?: string };
 
+/**
+ * The site header. Wide screens show a row of links. At 800px and below, a Menu button
+ * opens a full-screen red sheet. Both are the same list, styled in Nav.module.css.
+ */
 export default function Nav({ email, resume, location }: Props) {
   const pathname = usePathname();
   // "closing" lasts only while the sheet slides away. The closing animation is tied
@@ -65,7 +69,8 @@ export default function Nav({ email, resume, location }: Props) {
           alt=""
           width={848}
           height={750}
-          priority
+          sizes="54px"
+          loading="eager"
           className={styles.logo}
         />
       </Link>

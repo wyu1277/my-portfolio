@@ -1,6 +1,7 @@
 import { getSite } from "@/lib/site";
 import styles from "./ContactBand.module.css";
 
+/** The red "Let's talk" band above the footer. */
 export default async function ContactBand() {
   const site = await getSite();
   return (

@@ -12,8 +12,16 @@ const categoryLabel = {
   systems: "Systems",
 } as const;
 
+// How wide each gallery size appears, so phones and laptops download the right file.
+const gallerySizes = {
+  full: "(max-width: 1155px) 90vw, 756px",
+  half: "(max-width: 800px) 90vw, 365px",
+  third: "(max-width: 800px) 90vw, 235px",
+} as const;
+
 type Props = { project: Project; study: Study; next?: Project };
 
+// Wide tables scroll sideways on phones. The region is focusable so arrow keys can scroll it.
 function Table({ table, label }: { table: CaseTable; label: string }) {
   return (
     <div className={styles.tableScroll} role="region" aria-label={`${label}: table`} tabIndex={0}>
@@ -33,6 +41,10 @@ function Table({ table, label }: { table: CaseTable; label: string }) {
   );
 }
 
+/**
+ * A product or web case study. Sections are collected in order, and empty ones are
+ * left out, so the numbers (01, 02, 03) always run without gaps.
+ */
 export default function CaseStudy({ project, study, next }: Props) {
   const sections: { title: string; note?: string; body: ReactNode }[] = [];
 
@@ -83,7 +95,7 @@ export default function CaseStudy({ project, study, next }: Props) {
                   label={`Option ${o.label}`}
                   ratio="4 / 3"
                   shadow={o.chosen ? "ink" : "gray"}
-                  sizes="(max-width: 800px) 100vw, 30vw"
+                  sizes="(max-width: 800px) 90vw, 235px"
                 />
                 <p className={styles.optName}>
                   {o.name ? `${o.label}. ${o.name}` : `Option ${o.label}`}
@@ -111,9 +123,9 @@ export default function CaseStudy({ project, study, next }: Props) {
           {study.decisions.map((d, i) => (
             <article key={d.title} className={i % 2 === 1 ? `${styles.decision} ${styles.flip}` : styles.decision}>
               <div className={styles.decisionMedia}>
-                <ImageFrame src={d.image} alt={d.imageAlt ?? ""} label={d.imageLabel} ratio="4 / 3" sizes="(max-width: 800px) 100vw, 40vw" />
+                <ImageFrame src={d.image} alt={d.imageAlt ?? ""} label={d.imageLabel} ratio="4 / 3" sizes="(max-width: 800px) 90vw, 390px" />
                 {d.image2 && (
-                  <ImageFrame src={d.image2} alt={d.image2Alt ?? ""} label={d.imageLabel} shadow="gray" sizes="(max-width: 800px) 100vw, 40vw" />
+                  <ImageFrame src={d.image2} alt={d.image2Alt ?? ""} label={d.imageLabel} shadow="gray" sizes="(max-width: 800px) 90vw, 390px" />
                 )}
               </div>
               <div>
@@ -142,7 +154,7 @@ export default function CaseStudy({ project, study, next }: Props) {
                   alt={g.alt ?? ""}
                   label={g.title || "Page"}
                   ratio="4 / 3"
-                  sizes={g.size === "full" ? "(max-width: 800px) 100vw, 70vw" : "(max-width: 800px) 100vw, 35vw"}
+                  sizes={gallerySizes[g.size]}
                 />
                 {g.title && <p className={styles.optName}>{g.title}</p>}
                 {g.caption && <p className={styles.optNote}>{g.caption}</p>}
@@ -162,7 +174,7 @@ export default function CaseStudy({ project, study, next }: Props) {
           <ul className={study.components.items.length === 3 ? `${styles.tiles} ${styles.tilesThree}` : styles.tiles}>
             {study.components.items.map((c) => (
               <li key={c.label}>
-                <ImageFrame src={c.image} alt={c.imageAlt ?? ""} label={c.label} ratio="3 / 2" sizes="(max-width: 800px) 50vw, 20vw" />
+                <ImageFrame src={c.image} alt={c.imageAlt ?? ""} label={c.label} ratio="3 / 2" sizes="(max-width: 800px) 90vw, 365px" />
                 {study.components?.items.length === 3 && <p className={styles.optName}>{c.label}</p>}
                 <p className={styles.optNote}>{c.caption}</p>
               </li>
@@ -185,11 +197,11 @@ export default function CaseStudy({ project, study, next }: Props) {
               {p.label && <h3 className={styles.compareTitle}>{p.label}</h3>}
               <div className={styles.pair}>
                 <figure>
-                  <ImageFrame src={p.designImage} alt={p.designAlt ?? ""} label="My design file" ratio="4 / 3" shadow="gray" sizes="(max-width: 800px) 100vw, 40vw" />
+                  <ImageFrame src={p.designImage} alt={p.designAlt ?? ""} label="My design file" ratio="4 / 3" shadow="gray" sizes="(max-width: 800px) 90vw, 360px" />
                   <figcaption className={styles.optName}>My design file</figcaption>
                 </figure>
                 <figure>
-                  <ImageFrame src={p.liveImage} alt={p.liveAlt ?? ""} label="Live site today" ratio="4 / 3" sizes="(max-width: 800px) 100vw, 40vw" />
+                  <ImageFrame src={p.liveImage} alt={p.liveAlt ?? ""} label="Live site today" ratio="4 / 3" sizes="(max-width: 800px) 90vw, 360px" />
                   <figcaption className={styles.optName}>Live site today</figcaption>
                 </figure>
               </div>
@@ -248,7 +260,7 @@ export default function CaseStudy({ project, study, next }: Props) {
           </dl>
         </header>
 
-        <ImageFrame src={study.hero} alt={study.heroAlt ?? ""} label={study.heroLabel} ratio="16 / 8" sizes="100vw" />
+        <ImageFrame src={study.hero} alt={study.heroAlt ?? ""} label={study.heroLabel} ratio="16 / 8" sizes="(max-width: 1155px) 90vw, 1040px" eager />
 
         <div className={styles.sections}>
           {sections.map((s, i) => (

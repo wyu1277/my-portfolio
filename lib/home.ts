@@ -14,6 +14,7 @@ const DEFAULTS = {
   secondaryLabel: "Get in touch",
 };
 
+/** The words in the Home page hero. */
 export async function getHome() {
   const h = await reader.singletons.homePage.read();
   return {

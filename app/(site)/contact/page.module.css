@@ -17,5 +17,6 @@
 }
 .email:hover { background: var(--accent-hover); color: var(--on-accent); }
 
-.links { display: flex; flex-wrap: wrap; gap: var(--space-8); margin: var(--space-8) 0 0; padding: 0; list-style: none; }
-.location { margin: var(--space-8) 0 0; color: var(--text-muted); }
+.links { display: flex; flex-wrap: wrap; gap: 0 var(--space-8); margin: var(--space-6) 0 0; padding: 0; list-style: none; }
+.links a { display: inline-block; padding-block: 0.6rem; } /* easy to tap */
+.location { margin: var(--space-6) 0 0; color: var(--text-muted); }

@@ -13,6 +13,7 @@ import styles from "./CreativeGallery.module.css";
 const filters = ["All", "Email", "Video", "Web graphics", "Campaigns"] as const;
 type Filter = (typeof filters)[number];
 
+// Which filter each type of piece belongs to.
 const filterFor: Record<Group | "campaigns", Filter> = {
   email: "Email",
   video: "Video",
@@ -21,6 +22,7 @@ const filterFor: Record<Group | "campaigns", Filter> = {
   campaigns: "Campaigns",
 };
 
+// The order of the page. "cols" is the number of columns on wide screens.
 const sections = [
   { key: "email", title: "Email", note: "Built as templates", cols: 4, shadow: "ink" },
   { key: "video", title: "Video ads", note: "Under 20 seconds", cols: 4, shadow: "red" },
@@ -29,7 +31,8 @@ const sections = [
   { key: "campaigns", title: "Campaigns", note: "", cols: 2, shadow: "ink" },
 ] as const;
 
-function Media({ item, shadow }: { item: CreativeItem; shadow: "red" | "ink" | "gray" }) {
+// One piece: a video with controls, or an image that enlarges when clicked.
+function Media({ item, shadow, sizes }: { item: CreativeItem; shadow: "red" | "ink" | "gray"; sizes: string }) {
   if (item.video) {
     return (
       <video
@@ -37,7 +40,7 @@ function Media({ item, shadow }: { item: CreativeItem; shadow: "red" | "ink" | "
         style={{ aspectRatio: item.ratio }}
         controls
         preload="metadata"
-        poster={item.poster}
+        poster={item.poster?.src}
         aria-label={item.title}
       >
         <source src={item.video} />
@@ -54,11 +57,12 @@ function Media({ item, shadow }: { item: CreativeItem; shadow: "red" | "ink" | "
       label={item.label}
       ratio={item.ratio}
       shadow={shadow}
-      sizes="(max-width: 800px) 100vw, 40vw"
+      sizes={sizes}
     />
   );
 }
 
+/** The Creative page: filter bar, then pieces grouped by type. */
 export default function CreativeGallery({
   items: allItems,
   campaigns,
@@ -113,7 +117,7 @@ export default function CreativeGallery({
             ) : s.key === "graphic" ? (
               s.items.map((item) => (
                 <article key={item.id} className={styles.feature}>
-                  <Media item={item} shadow={s.shadow} />
+                  <Media item={item} shadow={s.shadow} sizes="(max-width: 800px) 90vw, 440px" />
                   <div>
                     <h3 className={styles.featureTitle}>{item.title}</h3>
                     {item.note && <p className={styles.text}>{item.note}</p>}
@@ -124,7 +128,11 @@ export default function CreativeGallery({
               <ul className={styles.grid} style={{ "--cols": s.cols } as CSSProperties}>
                 {s.items.map((item) => (
                   <li key={item.id}>
-                    <Media item={item} shadow={s.shadow} />
+                    <Media
+                      item={item}
+                      shadow={s.shadow}
+                      sizes={`(max-width: 800px) 45vw, ${s.cols === 4 ? 170 : 365}px`}
+                    />
                     <p className={styles.name}>{item.title}</p>
                     <p className={styles.meta}>{item.meta}</p>
                   </li>

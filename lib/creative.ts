@@ -1,25 +1,14 @@
-import fs from "node:fs";
-import path from "node:path";
 import { createReader } from "@keystatic/core/reader";
 import config from "@/keystatic.config";
 import type { CreativeItem, Group } from "@/data/creative";
+import { publicFile, publicImage } from "./files";
 
 const reader = createReader(process.cwd(), config);
 
 const DEFAULT_INTRO =
   "I make the emails, video ads, and graphics that bring shoppers to a store. Here is a selection.";
 
-// Keystatic may hand back a full path, "slug/file.ext", or just "file.ext".
-// This checks the real files and returns whichever address works.
-function publicSrc(dir: string, slug: string, value: string | null | undefined) {
-  if (!value) return undefined;
-  if (value.startsWith("http")) return value;
-  const clean = value.replace(/^\/+/, "");
-  const candidates = [clean, `${dir}/${clean}`, `${dir}/${slug}/${clean}`];
-  const found = candidates.find((c) => fs.existsSync(path.join(process.cwd(), "public", c)));
-  return `/${found ?? candidates[2]}`;
-}
-
+/** Published creative pieces, in the order set in Keystatic. */
 export async function getCreativeItems(): Promise<CreativeItem[]> {
   const entries = await reader.collections.creative.all();
   return entries
@@ -36,15 +25,16 @@ export async function getCreativeItems(): Promise<CreativeItem[]> {
       meta: entry.meta,
       label: entry.title,
       ratio: entry.ratio,
-      image: publicSrc("images/creative", slug, entry.image),
+      image: publicImage(entry.image, "images/creative", `images/creative/${slug}`),
       alt: entry.alt || undefined,
-      video: publicSrc("videos", slug, entry.video),
-      poster: publicSrc("images/creative", slug, entry.poster),
-      captions: publicSrc("videos", slug, entry.captions),
+      video: publicFile(entry.video, "videos", `videos/${slug}`),
+      poster: publicImage(entry.poster, "images/creative", `images/creative/${slug}`),
+      captions: publicFile(entry.captions, "videos", `videos/${slug}`),
       note: entry.note || undefined,
     }));
 }
 
+/** The sentence under the Creative page title. */
 export async function getCreativeIntro(): Promise<string> {
   const page = await reader.singletons.creativePage.read();
   return page?.intro || DEFAULT_INTRO;

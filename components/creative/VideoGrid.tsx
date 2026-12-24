@@ -15,16 +15,16 @@ function PlayIcon() {
   );
 }
 
-function MutedIcon() {
+function SoundIcon({ muted }: { muted: boolean }) {
   return (
     <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false">
       <path d="M11 5 6 9H2v6h4l5 4z" />
-      <path d="m22 9-6 6" />
-      <path d="m16 9 6 6" />
+      {muted ? <path d="m22 9-6 6M16 9l6 6" /> : <path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13" />}
     </svg>
   );
 }
 
+/** A grid of video posters. Choosing one opens it in a full-screen player, muted. */
 export default function VideoGrid({ items }: { items: CreativeItem[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -46,10 +46,17 @@ export default function VideoGrid({ items }: { items: CreativeItem[] }) {
     dialogRef.current?.close();
   }
 
+  function toggleSound() {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = !muted;
+    if (muted && v.volume === 0) v.volume = 1;
+  }
+
+  // M is the usual mute key in video players.
   function onKeyDown(e: KeyboardEvent<HTMLDialogElement>) {
     if (e.key.toLowerCase() === "m" && !e.metaKey && !e.ctrlKey && !e.altKey) {
-      const v = videoRef.current;
-      if (v) v.muted = !v.muted;
+      toggleSound();
     }
   }
 
@@ -67,10 +74,10 @@ export default function VideoGrid({ items }: { items: CreativeItem[] }) {
             >
               {item.poster ? (
                 <Image
-                  src={item.poster}
+                  src={item.poster.src}
                   alt=""
                   fill
-                  sizes="(max-width: 800px) 100vw, 40vw"
+                  sizes="(max-width: 800px) 90vw, 360px"
                   className={styles.poster}
                 />
               ) : (
@@ -103,36 +110,39 @@ export default function VideoGrid({ items }: { items: CreativeItem[] }) {
 
         {active && (
           <div className={styles.stage}>
-            <div className={styles.playerWrap}>
-              <video
-                key={active.id}
-                ref={videoRef}
-                className={styles.player}
-                style={{ aspectRatio: active.ratio, "--ratio": active.ratio } as CSSProperties}
-                autoPlay
-                muted
-                playsInline
-                controls
-                preload="metadata"
-                poster={active.poster}
-                aria-label={active.title}
-                onVolumeChange={(e) => setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}
-              >
-                <source src={active.video} />
-                {active.captions && (
-                  <track kind="captions" src={active.captions} srcLang="en" label="English" default />
-                )}
-              </video>
-              {muted && (
-                <span className={styles.soundOff}>
-                  <MutedIcon /> Sound off
-                </span>
+            <video
+              key={active.id}
+              ref={videoRef}
+              className={styles.player}
+              style={{ aspectRatio: active.ratio, "--ratio": active.ratio } as CSSProperties}
+              autoPlay
+              muted
+              playsInline
+              controls
+              preload="metadata"
+              poster={active.poster?.src}
+              aria-label={active.title}
+              onVolumeChange={(e) => setMuted(e.currentTarget.muted || e.currentTarget.volume === 0)}
+            >
+              <source src={active.video} />
+              {active.captions && (
+                <track kind="captions" src={active.captions} srcLang="en" label="English" default />
+              )}
+            </video>
+            <div className={styles.info}>
+              <p className={styles.playerName}>{active.title}</p>
+              {active.meta && <p className={styles.playerMeta}>{active.meta}</p>}
+              <button type="button" className={styles.sound} onClick={toggleSound}>
+                <SoundIcon muted={muted} /> {muted ? "Turn sound on" : "Turn sound off"}
+              </button>
+              {/* For people who can't see the video: what happens, and the words on screen. */}
+              {active.alt && (
+                <details className={styles.description}>
+                  <summary>Video description</summary>
+                  <p>{active.alt}</p>
+                </details>
               )}
             </div>
-            <p className={styles.playerName}>{active.title}</p>
-            <p className={styles.playerHint}>
-              {active.meta ? `${active.meta} · ` : ""}press M to turn sound {muted ? "on" : "off"}
-            </p>
           </div>
         )}
       </dialog>

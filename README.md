@@ -1,36 +1,61 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WHYDesigns portfolio
 
-## Getting Started
+The portfolio of Wilson Yu, live at [www.whydesigns.co](https://www.whydesigns.co).
+Built with Next.js, TypeScript, and CSS Modules. Content is edited in Keystatic.
 
-First, run the development server:
+## Run it on your computer
+
+You need [Node.js](https://nodejs.org) 20.9 or newer.
 
 ```bash
+npm install     # once, and again whenever package.json changes
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- Site: http://localhost:3000
+- Editor: http://localhost:3000/keystatic (only works on your computer, never on the live site)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Change words, images, and projects
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Run `npm run dev` and open the editor.
+2. Make your change and press Save. Keystatic writes it to `content/` and `public/`.
+3. Commit and push. Vercel rebuilds the live site.
 
-## Learn More
+Tips:
 
-To learn more about Next.js, take a look at the following resources:
+- **Descriptions matter.** Fill in the description for every image and video. Screen readers read it aloud.
+- **Images:** under about 500 KB. The site resizes them for each screen.
+- **Videos:** MP4, under about 3 MB, with a JPG poster image.
+- A project appears once **Published** is checked. It gets its own page once it has a **Brief**.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Where things live
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Folder | What is in it |
+| --- | --- |
+| `app/(site)/` | One folder per page, plus the shared layout |
+| `app/(keystatic)/`, `app/api/` | The editor. Blocked on the live site |
+| `app/globals.css` | Colors, type sizes, spacing, and base styles |
+| `components/layout/` | Header and phone menu, footer, red contact band |
+| `components/work/` | Project cards and case study pages |
+| `components/creative/` | Creative page and video player |
+| `components/ui/` | Shared pieces: filter bar, images, zoom, text |
+| `content/` | The words, written by Keystatic |
+| `data/` | TypeScript types that describe the content |
+| `lib/` | Reads `content/` and hands it to the pages |
+| `public/` | Images, videos, and the resume |
+| `keystatic.config.ts` | The forms you see in the editor |
+| `next.config.ts` | Redirects from the old site, image settings |
 
-## Deploy on Vercel
+## Before you push
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+npm run lint
+npm run build
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Things to know
+
+- **Phone layout starts at 800px.** That number is in the CSS files and in `components/layout/Nav.tsx`. Change them together.
+- **Menu speed:** `--open-time` and `--close-time` in `components/layout/Nav.module.css`.
+- **Image `sizes`:** each image says how wide it appears, so phones don't download desktop files. If you change a column layout, update the `sizes` next to it.
+- **Accessibility:** the site aims for WCAG 2.2 AA. Keep focus outlines visible, tap targets at least 44px where possible, and check new pages with the keyboard.
