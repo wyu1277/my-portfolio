@@ -188,3 +188,168 @@ question: trust a page that looks broken?
 kind: Forms, designed and coded
 colorBackground: '#004A07'
 colorAccent: '#8DF29A'
+storyOn: true
+storyFont: site
+storyHeadline: 'Fix the page,
+
+  not the system.'
+storyIntro: Davek customers who lose an umbrella can buy a replacement at up to half
+  price. The old pages looked broken at the moment people needed to trust them. I
+  redesigned all four, for five regional stores.
+story:
+- discriminant: cards
+  value:
+    heading: ''
+    text: ''
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: Before
+      line: ''
+      text: A bare text box, a gray system button, and nothing that looked like the
+        rest of the store.
+      alt: 'Old number page, rebuilt from the original code: an unstyled text box
+        and a gray button'
+      background: '#D8D4D2'
+      image: /images/projects/loss-protection-redesign/story/0/value/cards/0/image.jpg
+    - title: After
+      line: ''
+      text: One card, one question, one field, and one button. Customers learn the
+        pattern once.
+      alt: 'New number page: a labeled field beside a green Continue button'
+      background: '#8DF29A'
+      image: /images/projects/loss-protection-redesign/story/0/value/cards/1/image.jpg
+    background: ''
+    accentHeading: false
+- discriminant: cards
+  value:
+    heading: The problems went deeper than looks
+    text: Before restyling anything, I went through the original code for every region.
+    big: true
+    titles: medium
+    flush: true
+    ratio: natural
+    cards:
+    - title: No form
+      line: Canada, country page
+      text: The form tag was missing, so Continue probably did nothing.
+      alt: ''
+      background: '#D9E4FF'
+    - title: No region
+      line: Canada and Japan, retry
+      text: On Canada, a second try went to the wrong page.
+      alt: ''
+      background: '#FFE0B8'
+    - title: No labels
+      line: Every region
+      text: Screen readers announced an unnamed text box.
+      alt: ''
+      background: '#E9DDFF'
+    - title: No choice
+      line: Every region, product page
+      text: “Select” counted as a product, so people could submit without choosing
+        one.
+      alt: ''
+      background: '#D8D4D2'
+    background: '#F6F4F5'
+    accentHeading: false
+- discriminant: split
+  value:
+    heading: Put the error where people look
+    text: 'The old error sat below the button in small red italics. Now it sits right
+      above the field, before the customer types again.
+
+
+      A box, an icon, and a red border carry the message, so it doesn’t depend on
+      color alone.'
+    alt: 'New invalid number page: a red error box above the field'
+    side: right
+    edge: false
+    background: '#FFD3CC'
+    accentHeading: false
+    image: /images/projects/loss-protection-redesign/story/2/value/image.jpg
+- discriminant: split
+  value:
+    heading: Save the warning for last
+    text: 'Each number works only once, and Continue uses it up. So the page goes
+      in order: good news, choice, then the warning directly above the button.
+
+
+      It is amber because it is a caution. Nothing has gone wrong yet.'
+    alt: 'New approval page: green approval box, product menu, amber warning, and
+      Continue'
+    side: left
+    edge: false
+    background: '#FFE0B8'
+    accentHeading: false
+    image: /images/projects/loss-protection-redesign/story/3/value/image.jpg
+- discriminant: picture
+  value:
+    heading: Nothing is used up until the last step
+    text: The country step appears only when the script can’t tell where the customer
+      is. An invalid number loops back for another try.
+    alt: 'Flow diagram: enter number, then a validity check. Invalid numbers loop
+      back. Valid numbers go to the country step if the region is unknown, then to
+      product choice, then Continue uses up the number'
+    space: true
+    background: '#F6F4F5'
+    accentHeading: false
+    image: /images/projects/loss-protection-redesign/story/4/value/image.jpg
+- discriminant: split
+  value:
+    heading: My first button broke a live page
+    text: 'I used a newer kind of button. On the live Canada store, valid numbers
+      started going to a page that doesn’t exist.
+
+
+      With Claude’s help I compared what the old and new forms sent, and we went back
+      to the original type. Then the store theme stretched it, so I gave its styles
+      priority over the theme’s.'
+    alt: 'The layout bug, rebuilt: a stretched Continue button squeezing the number
+      field'
+    side: right
+    edge: false
+    background: '#1E1B1B'
+    accentHeading: false
+    image: /images/projects/loss-protection-redesign/story/5/value/image.jpg
+- discriminant: cards
+  value:
+    heading: ''
+    text: ''
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: '8:1'
+      line: Message text, at least
+      text: The minimum is 4.5:1.
+      alt: ''
+      background: '#00730B'
+    - title: 6.1:1
+      line: White on the green button
+      text: The minimum is 4.5:1.
+      alt: ''
+      background: '#005C09'
+    - title: 48px
+      line: Fields and buttons
+      text: Twice the 24px minimum height.
+      alt: ''
+      background: '#00730B'
+    background: ''
+    accentHeading: false
+- discriminant: notes
+  value:
+    notes:
+    - label: What shipped
+      text: One design across 17 pages for the US, Canada, UK, Australia, and Japan,
+        including a fully Japanese version. It needed no backend changes, and Canada’s
+        retry problem is fixed.
+    - label: What I would do differently
+      text: Test one real number through the whole flow before going live. I would
+        also record completion rates and support tickets first, so there is something
+        to compare against.
+    background: ''
+    accentHeading: false

@@ -65,6 +65,7 @@ export async function getStory(slug: string): Promise<Story | null> {
   const e = await reader.collections.projects.read(slug);
   if (!e?.storyOn) return null;
   const p = palette(slug, e.colorBackground, e.colorAccent);
+  const campaign = e.category === "campaigns";
 
   const sections = e.story.map(({ discriminant, value: v }): StorySection => {
     const background = asHex(v.background) ?? p.background;
@@ -81,6 +82,7 @@ export async function getStory(slug: string): Promise<Story | null> {
         heading: v.heading,
         text: v.text,
         big: v.big,
+        titles: v.titles,
         flush: v.flush,
         ratio: v.ratio === "natural" ? undefined : v.ratio,
         cards: v.cards.map((c) => {
@@ -100,7 +102,7 @@ export async function getStory(slug: string): Promise<Story | null> {
     const shared = { colors, heading: v.heading, text: v.text, image: projectImage(slug, v.image), alt: v.alt || undefined };
     return discriminant === "split"
       ? { type: "split", ...shared, side: v.side, edge: v.edge }
-      : { type: "picture", ...shared };
+      : { type: "picture", ...shared, space: v.space };
   });
 
   return {
@@ -111,9 +113,9 @@ export async function getStory(slug: string): Promise<Story | null> {
     intro: e.storyIntro || e.summary,
     facts: [
       { label: "Role", value: e.role },
-      { label: "Company", value: e.company },
+      { label: campaign ? "Organization" : "Company", value: e.company },
       { label: "Timeline", value: e.timeline },
-      { label: "Tools", value: e.tools },
+      { label: campaign ? "Formats" : "Tools", value: e.tools },
     ].filter((f) => f.value),
     sections,
   };

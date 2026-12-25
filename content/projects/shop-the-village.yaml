@@ -81,3 +81,114 @@ question: go out this winter?
 kind: Kiosk and social campaign
 colorBackground: '#3F5A9C'
 colorAccent: '#F3DDBF'
+storyOn: true
+storyFont: elegant
+storyImage: /images/projects/shop-the-village/storyImage.jpg
+storyAlt: 'Three campaign pictures in diamonds: a winter shopper, a dinner, and a
+  holiday tree'
+storyHeadline: 'The Village,
+
+  dressed for winter'
+storyIntro: A winter shopping campaign for Greenwich Village stores. I designed kiosk
+  screens and Instagram posts that show the neighborhood in a warm, seasonal mood.
+story:
+- discriminant: cards
+  value:
+    heading: Same Chamber, colder colors
+    text: I started from the Chamber’s branding deck and adapted its palette toward
+      deeper, cooler winter tones. Cream keeps it warm.
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: Blue
+      line: '#5774B8'
+      text: The holiday tree
+      alt: ''
+      background: '#5774B8'
+    - title: Cream
+      line: '#E9D5BD'
+      text: The winter shopper
+      alt: ''
+      background: '#E9D5BD'
+    - title: Periwinkle
+      line: '#8195CA'
+      text: The dinner table
+      alt: ''
+      background: '#8195CA'
+    background: '#FFFFFF'
+    accentHeading: false
+- discriminant: cards
+  value:
+    heading: One diamond, three reasons to go out
+    text: The kiosk line is “Shop, Dine, and Experience.” Each screen takes one word
+      and puts it inside the same diamond frame.
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: Shop
+      line: ''
+      text: A red coat and full shopping bags.
+      alt: Cream kiosk screen with a woman in a red coat carrying shopping bags
+      background: ''
+      image: /images/projects/shop-the-village/story/1/value/cards/0/image.jpg
+    - title: Dine
+      line: ''
+      text: A glass of wine and a full plate.
+      alt: Light blue kiosk screen with red wine and a plate of food
+      background: ''
+      image: /images/projects/shop-the-village/story/1/value/cards/1/image.jpg
+    - title: Experience
+      line: ''
+      text: The tree under the Washington Square Arch.
+      alt: Blue kiosk screen with a lit holiday tree under the Washington Square Arch
+      background: ''
+      image: /images/projects/shop-the-village/story/1/value/cards/2/image.jpg
+    background: ''
+    accentHeading: false
+- discriminant: cards
+  value:
+    heading: Then each shop gets a turn
+    text: 'Instagram posts put one business in front at a time. Two carry a 10% December
+      offer. All three share the same footer: address, logo, and campaign name.'
+    big: true
+    titles: medium
+    flush: true
+    ratio: natural
+    cards:
+    - title: Brooklyn Kolache
+      line: ''
+      text: 185 Bleecker Street
+      alt: Instagram post for Brooklyn Kolache with a December offer over a purple
+        iced drink
+      background: ''
+      image: /images/projects/shop-the-village/story/2/value/cards/0/image.jpg
+    - title: Bravo’s Book Nook
+      line: ''
+      text: 115 MacDougal Street
+      alt: Instagram post for Bravo’s Book Nook with a December offer over stacked
+        books
+      background: ''
+      image: /images/projects/shop-the-village/story/2/value/cards/1/image.jpg
+    - title: Citarella
+      line: ''
+      text: 424 6th Avenue
+      alt: Instagram post for Citarella Gourmet Market with oysters on ice
+      background: ''
+      image: /images/projects/shop-the-village/story/2/value/cards/2/image.jpg
+    background: '#E9D5BD'
+    accentHeading: false
+- discriminant: notes
+  value:
+    notes:
+    - label: What I made
+      text: Three kiosk screens and a set of Instagram posts for Village businesses,
+        all in one winter palette.
+    - label: What I learned
+      text: Adapting an existing palette to a season taught me how far a brand can
+        stretch while still looking like itself.
+    background: ''
+    accentHeading: false

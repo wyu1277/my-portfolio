@@ -82,3 +82,79 @@ question: shop local?
 kind: Kiosk and social campaign
 colorBackground: '#F8E558'
 colorAccent: '#9E0C23'
+storyOn: true
+storyFont: condensedBold
+storyImage: /images/projects/its-time-for-chelsea/storyImage.jpg
+storyAlt: Wide It’s Time for Chelsea ad over a red-tinted photo of a Chelsea street
+storyHeadline: 'One message.
+
+  Three screens.'
+storyIntro: A campaign to bring shoppers to local businesses in Chelsea. I designed
+  ads for LinkNYC kiosks and the screens at Chelsea Market, plus Instagram posts for
+  individual shops.
+story:
+- discriminant: split
+  value:
+    heading: On the sidewalk, it stacks
+    text: 'The LinkNYC kiosk is tall, so it reads from top to bottom.
+
+
+      Yellow names the neighborhood. Red invites you in. The map shows the local businesses,
+      with a code to scan.'
+    alt: 'Vertical kiosk ad: yellow title, red invitation, and a map of local businesses'
+    side: right
+    edge: true
+    background: '#D41F30'
+    accentHeading: false
+    image: /images/projects/its-time-for-chelsea/story/0/value/image.jpg
+- discriminant: picture
+  value:
+    heading: At the market, it turns sideways
+    text: The screens at Chelsea Market are wide, so the same three blocks run left
+      to right. The red one points to the map.
+    alt: Wide ad with the Chelsea title, invitation, and map over the High Line tracks
+    space: false
+    background: '#FFFFFF'
+    accentHeading: false
+    image: /images/projects/its-time-for-chelsea/story/1/value/image.jpg
+- discriminant: cards
+  value:
+    heading: In the feed, the shop goes first
+    text: Each business gets its own photo, address, and invitation. The yellow lettering
+      in the corner ties them back to the campaign.
+    big: true
+    titles: medium
+    flush: true
+    ratio: natural
+    cards:
+    - title: 192 Books
+      line: ''
+      text: A bookstore on 10th Avenue.
+      alt: Instagram post for 192 Books, with white text over its storefront
+      background: ''
+      image: /images/projects/its-time-for-chelsea/story/2/value/cards/0/image.jpg
+    - title: Fonda
+      line: ''
+      text: Mexican food on 9th Avenue.
+      alt: Instagram post for Fonda, with white text over its patio
+      background: ''
+      image: /images/projects/its-time-for-chelsea/story/2/value/cards/1/image.jpg
+    - title: Lobster Place
+      line: ''
+      text: A seafood market on 9th Avenue.
+      alt: Instagram post for Lobster Place, with white text over lobsters on ice
+      background: ''
+      image: /images/projects/its-time-for-chelsea/story/2/value/cards/2/image.jpg
+    background: '#1E1B1B'
+    accentHeading: false
+- discriminant: notes
+  value:
+    notes:
+    - label: The rule
+      text: The campaign was built on the colors and framework of the citywide It’s
+        Time for NYC initiative, so every piece had to look connected to it.
+    - label: What I learned
+      text: Designing inside an existing brand is its own skill. The work is making
+        many pieces feel consistent across very different formats.
+    background: ''
+    accentHeading: false

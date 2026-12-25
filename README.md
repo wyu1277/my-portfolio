@@ -42,7 +42,7 @@ Tips:
 | `app/globals.css` | Colors, type sizes, spacing, and base styles |
 | `components/layout/` | Header and phone menu, footer, next-project band |
 | `components/home/` | Homepage: the project takeover and the moving row of emails and ads |
-| `components/story/` | Full-color case studies (Le Waf, Dataclay) |
+| `components/story/` | Full-color case studies (all five projects) |
 | `components/work/` | Project cards and case study pages |
 | `components/creative/` | Creative page and video player |
 | `components/ui/` | Shared pieces: filter bar, images, zoom, text |

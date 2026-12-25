@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Antonio, Space_Grotesk } from "next/font/google";
+import { Antonio, Gilda_Display, Space_Grotesk } from "next/font/google";
 import PageColors from "@/components/layout/PageColors";
 import NextProject from "@/components/layout/NextProject";
 import ZoomableImage from "@/components/ui/ZoomableImage";
@@ -13,9 +13,12 @@ import styles from "./Story.module.css";
 // Headline fonts. Each one downloads only on a page that uses it.
 const antonio = Antonio({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
+const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap", preload: false });
 const fonts = {
   site: styles.site,
   condensed: `${antonio.variable} ${styles.condensed}`,
+  condensedBold: `${antonio.variable} ${styles.condensed} ${styles.bold}`,
+  elegant: `${gilda.variable} ${styles.elegant}`,
   geometric: `${grotesk.variable} ${styles.geometric}`,
 };
 
@@ -58,7 +61,10 @@ function Section({ s, accent }: { s: StorySection; accent: string }) {
   }
 
   if (s.type === "split") {
-    const classes = [styles.section, styles.split, s.side === "left" && styles.left, !s.edge && styles.inset];
+    // The picture gets the wider column, unless it is tall.
+    const shape = s.image ? s.image.height / s.image.width : 1;
+    const even = s.edge ? shape > 1.5 : shape > 1;
+    const classes = [styles.section, styles.split, s.side === "left" && styles.left, !s.edge && styles.inset, even && styles.even];
     return (
       <section className={classes.filter(Boolean).join(" ")} style={style}>
         <Words heading={s.heading} text={s.text} />
@@ -71,13 +77,15 @@ function Section({ s, accent }: { s: StorySection; accent: string }) {
     return (
       <section className={styles.section} style={style}>
         {(s.heading || s.text) && <div className={styles.banner}><Words heading={s.heading} text={s.text} /></div>}
-        <Pic image={s.image} alt={s.alt} sizes={FULL} className={styles.fill} />
+        <div className={s.space ? styles.space : undefined}>
+          <Pic image={s.image} alt={s.alt} sizes={FULL} className={styles.fill} />
+        </div>
       </section>
     );
   }
 
   const Title = s.heading ? "h3" : "h2"; // keeps the heading order right for screen readers
-  const classes = [styles.cards, s.flush && styles.flush, s.big && styles.big];
+  const classes = [styles.cards, s.flush && styles.flush, s.big && styles.big, s.titles === "medium" && styles.medium];
   const sizes = `(max-width: 800px) 100vw, ${Math.ceil(100 / Math.max(1, s.cards.length))}vw`;
   return (
     <section className={styles.section} style={style}>

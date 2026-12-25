@@ -326,6 +326,8 @@ export default config({
           options: [
             { label: "Site font", value: "site" },
             { label: "Tall and narrow (Antonio)", value: "condensed" },
+            { label: "Tall and bold (Antonio Bold)", value: "condensedBold" },
+            { label: "Elegant serif (Gilda Display)", value: "elegant" },
             { label: "Geometric (Space Grotesk)", value: "geometric" },
           ],
           defaultValue: "site",
@@ -344,6 +346,7 @@ export default config({
                 text: fields.text({ label: "Text (optional)", multiline: true, description: richHint }),
                 image: photo("Picture"),
                 alt: fields.text({ label: "Picture description", description: "For screen readers." }),
+                space: fields.checkbox({ label: "Leave space around the picture", defaultValue: false }),
                 ...sectionLook,
               }),
             },
@@ -377,6 +380,15 @@ export default config({
                   label: "Big titles above the pictures",
                   description: "Unchecked puts small titles under the pictures.",
                   defaultValue: false,
+                }),
+                titles: fields.select({
+                  label: "Big title size",
+                  description: "Use medium for longer titles, or four cards in a row.",
+                  options: [
+                    { label: "Large", value: "large" },
+                    { label: "Medium", value: "medium" },
+                  ],
+                  defaultValue: "large",
                 }),
                 flush: fields.checkbox({ label: "Edge to edge, with no gaps", defaultValue: false }),
                 ratio: fields.select({

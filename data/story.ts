@@ -23,7 +23,14 @@ export type StoryCard = {
 };
 
 export type StorySection = { colors: SectionColors } & (
-  | { type: "picture"; heading: string; text: string; image?: Picture; alt?: string }
+  | {
+      type: "picture";
+      heading: string;
+      text: string;
+      image?: Picture;
+      alt?: string;
+      space: boolean; // true = room around the picture
+    }
   | {
       type: "split";
       heading: string;
@@ -40,12 +47,13 @@ export type StorySection = { colors: SectionColors } & (
       cards: StoryCard[];
       flush: boolean; // true = no gaps, edge to edge
       big: boolean; // true = large titles above the pictures
+      titles: "large" | "medium"; // size of those large titles
       ratio?: string; // crop for the pictures, or undefined to show them whole
     }
   | { type: "notes"; notes: { label: string; text: string }[] }
 );
 
-export type StoryFont = "site" | "condensed" | "geometric";
+export type StoryFont = "site" | "condensed" | "condensedBold" | "elegant" | "geometric";
 
 export type Story = {
   font: StoryFont;
