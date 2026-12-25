@@ -93,12 +93,14 @@
 
 /* Cards with no color of their own sit right under the section's words. */
 .big.flush > li:not(.filled) .cardWords { padding-block: var(--space-4) 2.5rem; }
+.big.flush > li:not(.filled):not(:has(img)) .cardWords { padding-bottom: clamp(4rem, 7vw, 6rem); }
 .big > li:not(.filled) .cardTitle,
 .elegant .big > .filled .cardTitle { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 .big.medium > li .cardTitle { font-size: clamp(2.125rem, 3.3vw, 3.25rem); }
 .big.medium .cardWords .line { margin-top: var(--space-6); font-size: 1.375rem; }
 .big.medium .cardWords p { margin-top: var(--space-3); font-size: 1.25rem; }
-.big.medium.flush > .filled .cardWords { padding-block: clamp(2.5rem, 4.5vw, 4rem); padding-right: 1.25rem; }
+.big.medium.flush .cardWords { padding-right: 1.25rem; }
+.big.medium.flush > .filled .cardWords { padding-block: clamp(2.5rem, 4.5vw, 4rem); }
 
 /* Large notes */
 .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: var(--space-16) 5rem; padding: clamp(4rem, 8vw, 7.5rem) var(--wide-gutter); }

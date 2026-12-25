@@ -236,23 +236,23 @@ story:
       line: Canada, country page
       text: The form tag was missing, so Continue probably did nothing.
       alt: ''
-      background: '#D9E4FF'
+      background: ''
     - title: No region
       line: Canada and Japan, retry
       text: On Canada, a second try went to the wrong page.
       alt: ''
-      background: '#FFE0B8'
+      background: ''
     - title: No labels
       line: Every region
       text: Screen readers announced an unnamed text box.
       alt: ''
-      background: '#E9DDFF'
+      background: ''
     - title: No choice
       line: Every region, product page
       text: “Select” counted as a product, so people could submit without choosing
         one.
       alt: ''
-      background: '#D8D4D2'
+      background: ''
     background: '#F6F4F5'
     accentHeading: false
 - discriminant: split
@@ -267,7 +267,7 @@ story:
     alt: 'New invalid number page: a red error box above the field'
     side: right
     edge: false
-    background: '#FFD3CC'
+    background: '#FFFFFF'
     accentHeading: false
     image: /images/projects/loss-protection-redesign/story/2/value/image.jpg
 - discriminant: split
@@ -282,7 +282,7 @@ story:
       Continue'
     side: left
     edge: false
-    background: '#FFE0B8'
+    background: '#FFFFFF'
     accentHeading: false
     image: /images/projects/loss-protection-redesign/story/3/value/image.jpg
 - discriminant: picture
@@ -311,7 +311,7 @@ story:
       field'
     side: right
     edge: false
-    background: '#1E1B1B'
+    background: ''
     accentHeading: false
     image: /images/projects/loss-protection-redesign/story/5/value/image.jpg
 - discriminant: cards
@@ -332,7 +332,7 @@ story:
       line: White on the green button
       text: The minimum is 4.5:1.
       alt: ''
-      background: '#005C09'
+      background: '#00730B'
     - title: 48px
       line: Fields and buttons
       text: Twice the 24px minimum height.
