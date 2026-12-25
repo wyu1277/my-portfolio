@@ -29,26 +29,32 @@ storyIntro: >-
 story:
   - discriminant: cards
     value:
-      big: false
+      big: true
       flush: true
       ratio: 4 / 5
       cards:
         - title: First, a pencil
+          text: >-
+            Full-width photos for the hero, the secret, and a closing quote. Big
+            appetite, nothing to buy.
           image: /images/projects/le-waf/story/0/value/cards/0/image.jpg
           alt: >-
             Pencil sketch of the homepage: header, two full-width photos, and a
             quote
           background: '#CFC3BA'
         - title: Then, the page
+          text: >-
+            The same order in full color, then four waffles to shop from another
+            sketch.
           image: /images/projects/le-waf/story/0/value/cards/1/image.jpg
-          alt: The finished homepage, following the same order as the sketch
+          alt: The finished homepage, following the same order as the sketch, then a grid of four waffles
           background: '#FFEC01'
       accentHeading: false
   - discriminant: cards
     value:
       big: true
       flush: true
-      ratio: natural
+      ratio: 3 / 2
       cards:
         - title: Dark for the story
           text: >-
@@ -57,12 +63,12 @@ story:
           image: /images/projects/le-waf/story/1/value/cards/0/image.jpg
           alt: 'Homepage band: A taste you won’t forget'
           background: '#000000'
-        - title: White for the shopping
+        - title: White for the shop
           text: >-
             Here people read ingredients, check prices, and compare totals.
             Clarity beats mood.
           image: /images/projects/le-waf/story/1/value/cards/1/image.jpg
-          alt: Product page on white with a packaged waffle, price, and Add to Cart
+          alt: Product page on white with a packaged waffle, price, Add to Cart, folded details, and related products
           background: '#FFFFFF'
       accentHeading: false
   - discriminant: picture
@@ -81,12 +87,15 @@ story:
       ratio: 4 / 3
       cards:
         - title: Hover
+          text: A frame marks the waffle you are about to add.
           image: /images/projects/le-waf/story/3/value/cards/0/image.jpg
           alt: Add to Cart framed in yellow over a dimmed waffle
         - title: Forms
+          text: Each field is one thin outline.
           image: /images/projects/le-waf/story/3/value/cards/1/image.jpg
-          alt: Form fields drawn as yellow outlines on dark gray
+          alt: First and last name fields drawn as yellow outlines on dark gray
         - title: Icons
+          text: Social links sit in matching diamonds.
           image: /images/projects/le-waf/story/3/value/cards/2/image.jpg
           alt: Social icons in yellow diamonds
       background: '#FFEC01'

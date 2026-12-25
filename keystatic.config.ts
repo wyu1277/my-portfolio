@@ -383,6 +383,7 @@ export default config({
                   label: "Picture shape",
                   options: [
                     { label: "Show the whole picture", value: "natural" },
+                    { label: "Crop to 3:2", value: "3 / 2" },
                     { label: "Crop to 4:3", value: "4 / 3" },
                     { label: "Crop to 4:5", value: "4 / 5" },
                   ],

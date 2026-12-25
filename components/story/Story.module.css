@@ -3,6 +3,7 @@
 .section a { color: inherit; }
 .section [data-accent] { color: var(--accent); }
 .fill { width: 100%; height: auto; }
+.section button:focus-visible { outline-offset: -6px; }
 
 /* Headline fonts */
 .site { --display: var(--font-sans); --display-weight: 800; --display-space: -0.02em; }
@@ -65,7 +66,12 @@
 .flush > li { display: flex; flex-direction: column; justify-content: space-between; padding: 0; }
 .flush .cardWords { padding: var(--space-6) clamp(1.25rem, 2.6vw, 2.5rem); }
 
-.big .cardTitle { font-size: clamp(3rem, 6.4vw, 6rem); line-height: 1; }
+/* Titles, words, and pictures share rows across the cards, so they line up
+   even when one title wraps to more lines than the others. */
+.big { row-gap: 0; }
+.big > li { display: grid; grid-template-columns: minmax(0, 1fr); grid-row: span 3; grid-template-rows: subgrid; }
+.big .cardWords { display: grid; grid-row: span 2; grid-template-rows: subgrid; }
+.big .cardTitle { font-size: clamp(3rem, 6vw, 5.75rem); line-height: 1; text-wrap: balance; }
 .big .cardWords p { max-width: 29rem; margin-top: var(--space-6); font-size: 1.3125rem; }
 .big .cardWords .line { margin-top: clamp(2rem, 5vw, 4.5rem); font-size: 1.625rem; }
 .big .cardWords .line + p { margin-top: var(--space-3); font-size: var(--text-lg); }

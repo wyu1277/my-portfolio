@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import Image from "next/image";
 import type { Picture } from "@/lib/files";
 import styles from "./ZoomableImage.module.css";
@@ -10,15 +10,18 @@ type Props = {
   alt: string;
   sizes: string;
   className?: string;
+  style?: CSSProperties;
   loading?: "eager";
   fetchPriority?: "high";
 };
 
 /** An image that opens full screen when clicked. Closes with the button, Escape, or a click. */
-export default function ZoomableImage({ image, alt, sizes, className, ...loading }: Props) {
+export default function ZoomableImage({ image, alt, sizes, className, style, ...loading }: Props) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Full-page screenshots are shown at reading width and scroll.
   const tall = image.height > image.width * 2;
+  // On phones, wide images open larger than the screen and scroll sideways.
+  const shape = tall ? styles.tall : image.width > image.height * 1.2 ? styles.wide : "";
 
   return (
     <>
@@ -28,12 +31,12 @@ export default function ZoomableImage({ image, alt, sizes, className, ...loading
         aria-label={alt ? `Enlarge image: ${alt}` : "Enlarge image"}
         onClick={() => dialogRef.current?.showModal()}
       >
-        <Image {...image} alt={alt} sizes={sizes} className={className} {...loading} />
+        <Image {...image} alt={alt} sizes={sizes} className={className} style={style} {...loading} />
       </button>
 
       <dialog
         ref={dialogRef}
-        className={tall ? `${styles.dialog} ${styles.tall}` : styles.dialog}
+        className={`${styles.dialog} ${shape}`}
         aria-label={alt || "Enlarged image"}
         onClick={(e) => {
           if (e.target === dialogRef.current || (e.target as HTMLElement).dataset.close) {

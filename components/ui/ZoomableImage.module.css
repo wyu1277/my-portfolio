@@ -39,6 +39,14 @@
 .tall[open] { align-items: flex-start; }
 .tall .big { width: min(100%, 60rem); max-height: none; }
 
+@media (max-width: 800px) and (orientation: portrait) {
+  .dialog { padding: 0; }
+  .tall .big { width: 100%; }
+  .wide { overflow-x: auto; }
+  .wide[open] { justify-content: flex-start; }
+  .wide .big { flex: none; width: 200vw; max-width: none; }
+}
+
 .close {
   position: fixed;
   top: var(--space-4);
@@ -48,7 +56,7 @@
   border: 0;
   border-radius: var(--radius-sm);
   background: var(--white);
-  color: var(--text);
+  color: var(--ink);
   font: inherit;
   font-weight: 700;
   cursor: pointer;

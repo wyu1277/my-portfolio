@@ -1,8 +1,8 @@
 import type { CSSProperties } from "react";
 import { Antonio, Space_Grotesk } from "next/font/google";
-import Image from "next/image";
 import PageColors from "@/components/layout/PageColors";
 import NextProject from "@/components/layout/NextProject";
+import ZoomableImage from "@/components/ui/ZoomableImage";
 import Highlight from "@/components/ui/Highlight";
 import RichText from "@/components/ui/RichText";
 import type { Project } from "@/data/projects";
@@ -28,7 +28,7 @@ const colors = (c: SectionColors, accent: string) =>
   ({ "--bg": c.background, "--text": c.text, "--heading": c.heading, "--accent": accent, "--focus-ring": c.text }) as CSSProperties;
 
 function Pic({ image, alt, sizes, className, style }: { image?: Picture; alt?: string; sizes: string; className?: string; style?: CSSProperties }) {
-  return image ? <Image {...image} alt={alt ?? ""} sizes={sizes} className={className} style={style} /> : null;
+  return image ? <ZoomableImage image={image} alt={alt ?? ""} sizes={sizes} className={className} style={style} /> : null;
 }
 
 function Words({ heading, text }: { heading: string; text: string }) {
@@ -88,8 +88,10 @@ function Section({ s, accent }: { s: StorySection; accent: string }) {
           const words = (
             <div className={styles.cardWords}>
               {c.title && <Title className={styles.cardTitle}>{c.title}</Title>}
-              {c.line && <p className={styles.line}>{c.line}</p>}
-              <RichText text={c.text} />
+              <div>
+                {c.line && <p className={styles.line}>{c.line}</p>}
+                <RichText text={c.text} />
+              </div>
             </div>
           );
           return (
@@ -115,7 +117,7 @@ export default function Story({ project, story, next }: Props) {
       <PageColors {...p} />
       <header className={styles.section} style={colors({ background: p.background, text: p.text, heading: p.accent }, p.accent)}>
         {story.image && (
-          <Image {...story.image} alt={story.alt ?? ""} sizes={FULL} loading="eager" fetchPriority="high" className={styles.fill} />
+          <ZoomableImage image={story.image} alt={story.alt ?? ""} sizes={FULL} loading="eager" fetchPriority="high" className={styles.fill} />
         )}
         <div className={styles.opening}>
           <p className={styles.name}>{project.title}</p>
