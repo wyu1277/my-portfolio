@@ -177,12 +177,12 @@ outcomeShipped: >-
   I used Claude to write and compare code. I chose what to change, tested it on
   the live store, and caught the routing bug.
 outcomeDifferently: >-
-  Test one real number through the whole flow before going live. I would have
-  caught the button problem before a customer could.
+  Record completion rates and support tickets before launch, so there is
+  something to compare against.
 
 
-  I would also record completion rates and support tickets before launch, so
-  there is something to compare against.
+  I would also have the form remove spaces and hyphens by itself, instead of
+  asking customers not to type them.
 groups: []
 question: trust a page that looks broken?
 kind: Forms, designed and coded
@@ -348,8 +348,6 @@ story:
         including a fully Japanese version. It needed no backend changes, and Canada’s
         retry problem is fixed.
     - label: What I would do differently
-      text: Test one real number through the whole flow before going live. I would
-        also record completion rates and support tickets first, so there is something
-        to compare against.
+      text: Record completion rates and support tickets before launch, so there is something to compare against. I would also have the form remove spaces and hyphens by itself, instead of asking customers not to type them.
     background: ''
     accentHeading: false
