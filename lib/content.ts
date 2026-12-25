@@ -3,6 +3,8 @@ import config from "@/keystatic.config";
 import type { Category, Discipline, Project } from "@/data/projects";
 import type { CaseStudy, ComparisonPair } from "@/data/case-studies";
 import type { CampaignStudy } from "@/data/campaigns";
+import type { Palette, Story, StorySection } from "@/data/story";
+import { INK, asHex, contrast, textOn } from "./color";
 import { publicImage } from "./files";
 
 const reader = createReader(process.cwd(), config);
@@ -10,6 +12,15 @@ const reader = createReader(process.cwd(), config);
 /** Finds an uploaded project image, wherever Keystatic saved it. */
 const projectImage = (slug: string, value: string | null | undefined) =>
   publicImage(value, "images/projects", `images/projects/${slug}`);
+
+/** The project's colors, with readable text worked out. Falls back to the site's own colors. */
+function palette(slug: string, background: string, accent: string): Palette {
+  const bg = asHex(background) ?? INK;
+  const text = textOn(bg);
+  const ac = asHex(accent) ?? text;
+  if (contrast(bg, ac) < 4.5) console.warn(`${slug}: the accent color is hard to read on the project color.`);
+  return { background: bg, text, accent: ac, onAccent: textOn(ac) };
+}
 
 /**
  * Every project, including unpublished ones, in sort order.
@@ -31,19 +42,81 @@ export async function getProjects(): Promise<Project[]> {
       wide: entry.wide,
       homeOrder: entry.homeOrder ?? undefined,
       sortOrder: entry.sortOrder ?? 999,
+      question: entry.question,
+      kind: entry.kind,
+      palette: palette(slug, entry.colorBackground, entry.colorAccent),
       thumbnail: projectImage(slug, entry.thumbnail),
       thumbnailAlt: entry.thumbnailAlt || undefined,
     }))
     .sort((a, b) => a.sortOrder - b.sortOrder || a.title.localeCompare(b.title));
 }
 
-/** Up to three published projects for the Home page, in home order. */
+/** Up to five published projects for the Home page, in home order. */
 export async function getFeatured(): Promise<Project[]> {
   const all = await getProjects();
   return all
     .filter((p) => p.published && p.homeOrder)
     .sort((a, b) => (a.homeOrder ?? 0) - (b.homeOrder ?? 0))
-    .slice(0, 3);
+    .slice(0, 5);
+}
+
+/** The full-color version of a case study, or null when it is switched off in Keystatic. */
+export async function getStory(slug: string): Promise<Story | null> {
+  const e = await reader.collections.projects.read(slug);
+  if (!e?.storyOn) return null;
+  const p = palette(slug, e.colorBackground, e.colorAccent);
+
+  const sections = e.story.map(({ discriminant, value: v }): StorySection => {
+    const background = asHex(v.background) ?? p.background;
+    const text = textOn(background);
+    // The accent is only used where it can be read.
+    const heading = v.accentHeading && contrast(background, p.accent) >= 3 ? p.accent : text;
+    const colors = { background, text, heading };
+
+    if (discriminant === "notes") return { type: "notes", colors, notes: v.notes.map((n) => ({ ...n })) };
+    if (discriminant === "cards") {
+      return {
+        type: "cards",
+        colors,
+        heading: v.heading,
+        text: v.text,
+        big: v.big,
+        flush: v.flush,
+        ratio: v.ratio === "natural" ? undefined : v.ratio,
+        cards: v.cards.map((c) => {
+          const bg = asHex(c.background);
+          return {
+            title: c.title,
+            line: c.line || undefined,
+            text: c.text,
+            image: projectImage(slug, c.image),
+            alt: c.alt || undefined,
+            background: bg,
+            color: bg && textOn(bg),
+          };
+        }),
+      };
+    }
+    const shared = { colors, heading: v.heading, text: v.text, image: projectImage(slug, v.image), alt: v.alt || undefined };
+    return discriminant === "split"
+      ? { type: "split", ...shared, side: v.side, edge: v.edge }
+      : { type: "picture", ...shared };
+  });
+
+  return {
+    font: e.storyFont,
+    image: projectImage(slug, e.storyImage) ?? projectImage(slug, e.heroImage),
+    alt: e.storyAlt || e.heroAlt || undefined,
+    headline: e.storyHeadline || e.title,
+    intro: e.storyIntro || e.summary,
+    facts: [
+      { label: "Role", value: e.role },
+      { label: "Company", value: e.company },
+      { label: "Timeline", value: e.timeline },
+      { label: "Tools", value: e.tools },
+    ].filter((f) => f.value),
+    sections,
+  };
 }
 
 /** Campaigns use a simpler template than product and web projects. */

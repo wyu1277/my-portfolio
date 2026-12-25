@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NextProject from "@/components/layout/NextProject";
 import type { ReactNode } from "react";
 import ImageFrame from "@/components/ui/ImageFrame";
 import RichText from "@/components/ui/RichText";
@@ -276,17 +277,7 @@ export default function CaseStudy({ project, study, next }: Props) {
         </div>
       </div>
 
-      {next && (
-        <Link href={`/work/${next.slug}`} className={styles.next}>
-          <span className={styles.nextInner}>
-            <span>
-              <span className={styles.nextLabel}>Next project</span>
-              <span className={styles.nextTitle}>{next.title}</span>
-            </span>
-            <span className={styles.nextArrow} aria-hidden="true">&rarr;</span>
-          </span>
-        </Link>
-      )}
+      {next && <NextProject project={next} />}
     </>
   );
 }

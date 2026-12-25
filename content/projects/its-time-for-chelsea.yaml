@@ -8,6 +8,7 @@ disciplines:
   - Campaigns
 published: true
 wide: false
+homeOrder: 4
 sortOrder: 1
 thumbnail: /images/projects/its-time-for-chelsea/thumbnail.jpg
 role: Graphic Design Intern
@@ -77,3 +78,7 @@ reflection: >-
   many pieces feel consistent across very different formats.
 heroAlt: It’s Time for Chelsea screen ad in yellow and red, with a neighborhood map,
   shown over a photo of the High Line
+question: shop local?
+kind: Kiosk and social campaign
+colorBackground: '#F8E558'
+colorAccent: '#9E0C23'

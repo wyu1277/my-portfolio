@@ -15,6 +15,21 @@ const photo = (label: string) =>
 // Text fields drawn by the RichText component.
 const richHint = "Blank line = new paragraph. **words** = bold. [words](https://address) = link.";
 
+// A color typed as a hex code. Empty is allowed.
+const color = (label: string, description: string) =>
+  fields.text({
+    label,
+    description,
+    validation: { pattern: { regex: /^(#[0-9a-fA-F]{6})?$/, message: "Use a hex code with 6 characters, such as #101227" } },
+  });
+
+// Settings shared by every section of a full-color case study.
+const sectionLook = {
+  background: color("Section color (optional)", "Hex code. Leave empty for the project color. The text turns black or white by itself."),
+  accentHeading: fields.checkbox({ label: "Show the heading in the accent color", defaultValue: false }),
+};
+const headingHint = "**words** = accent color.";
+
 // The shape of the gray box shown until an image is uploaded.
 const shape = () =>
   fields.select({
@@ -100,6 +115,8 @@ export default config({
           description: "Leave empty to hide the LinkedIn link.",
         }),
         location: fields.text({ label: "Location", description: "e.g. New York" }),
+        signoff: fields.text({ label: "Footer headline", description: "The last word gets the pencil underline." }),
+        availability: fields.text({ label: "Footer line", description: "e.g. what kind of roles you are open to." }),
         resume: fields.file({
           label: "Resume (PDF)",
           description: "Leave empty to hide every Resume link. Upload the corrected version.",
@@ -109,7 +126,7 @@ export default config({
       },
     }),
     homePage: singleton({
-      label: "Home page hero",
+      label: "Home page",
       path: "content/home-page",
       schema: {
         eyebrow: fields.text({
@@ -123,7 +140,7 @@ export default config({
         highlight: fields.text({
           label: "Highlighted word",
           description:
-            "Part of the headline to show in red. It must be spelled exactly as it appears in the headline. Leave empty for no highlight.",
+            "The first word of the headline, shown in red. It also starts each project question, e.g. Why is this waffle different?",
         }),
         subline: fields.text({
           label: "Text under the headline",
@@ -131,6 +148,11 @@ export default config({
         }),
         primaryLabel: fields.text({ label: "Main button label", description: "Links to the Work page." }),
         secondaryLabel: fields.text({ label: "Second button label", description: "Links to the Contact page." }),
+        projectsHeading: fields.text({ label: "Projects heading", description: "e.g. Selected projects" }),
+        creativeHeading: fields.text({
+          label: "Emails and ads heading",
+          description: "Above the row of creative pieces. Choose the pieces under Creative items.",
+        }),
       },
     }),
   },
@@ -194,6 +216,17 @@ export default config({
           description: "A still shown before the video plays.",
           directory: "public/images/creative",
           publicPath: "/images/creative/",
+        }),
+        onHome: fields.checkbox({
+          label: "Show on the Home page",
+          description: "Five pieces fit best. Emails and videos only.",
+          defaultValue: false,
+        }),
+        preview: fields.file({
+          label: "Home page video preview (MP4)",
+          description: "A silent clip of about 6 seconds, under 400 KB, that loops on the Home page.",
+          directory: "public/videos",
+          publicPath: "/videos/",
         }),
         captions: fields.file({
           label: "Captions file (.vtt)",
@@ -261,7 +294,7 @@ export default config({
         }),
         homeOrder: fields.integer({
           label: "Home page position",
-          description: "1, 2, or 3 to feature it on the Home page. Leave empty to leave it off.",
+          description: "1 to 5 to feature it on the Home page. Leave empty to leave it off.",
         }),
         sortOrder: fields.integer({
           label: "Sort order",
@@ -272,6 +305,120 @@ export default config({
           label: "Thumbnail description",
           description: "Describes the picture when the project is shared on social media.",
         }),
+
+        // ---- Color and question (Home page and full-color case study) ----
+        question: fields.text({
+          label: "Question",
+          description: "Finishes the sentence “Why …” on the Home page, e.g. is this waffle different?",
+        }),
+        kind: fields.text({ label: "Type of work", description: "Shown under the name, e.g. Online store" }),
+        colorBackground: color("Project color", "Hex code for the background, e.g. #101227. Text turns black or white by itself."),
+        colorAccent: color("Accent color", "Hex code for the word “Why” and the buttons. It must be easy to read on the project color."),
+
+        // ---- Full-color case study ----
+        storyOn: fields.checkbox({
+          label: "Full color · Use this layout",
+          description: "Shows the full-color page instead of the standard case study. Uncheck to switch back. Nothing is lost.",
+          defaultValue: false,
+        }),
+        storyFont: fields.select({
+          label: "Full color · Headline font",
+          options: [
+            { label: "Site font", value: "site" },
+            { label: "Tall and narrow (Antonio)", value: "condensed" },
+            { label: "Geometric (Space Grotesk)", value: "geometric" },
+          ],
+          defaultValue: "site",
+        }),
+        storyImage: photo("Full color · Opening picture"),
+        storyAlt: fields.text({ label: "Full color · Opening picture description" }),
+        storyHeadline: fields.text({ label: "Full color · Headline", multiline: true, description: "Press Enter for a new line." }),
+        storyIntro: fields.text({ label: "Full color · Introduction", multiline: true }),
+        story: fields.blocks(
+          {
+            picture: {
+              label: "Wide picture",
+              itemLabel: (p) => `Picture: ${p.fields.heading.value || p.fields.alt.value || "untitled"}`,
+              schema: fields.object({
+                heading: fields.text({ label: "Heading (optional)", description: headingHint }),
+                text: fields.text({ label: "Text (optional)", multiline: true, description: richHint }),
+                image: photo("Picture"),
+                alt: fields.text({ label: "Picture description", description: "For screen readers." }),
+                ...sectionLook,
+              }),
+            },
+            split: {
+              label: "Text beside a picture",
+              itemLabel: (p) => `Beside: ${p.fields.heading.value || "untitled"}`,
+              schema: fields.object({
+                heading: fields.text({ label: "Heading", description: headingHint }),
+                text: fields.text({ label: "Text", multiline: true, description: richHint }),
+                image: photo("Picture"),
+                alt: fields.text({ label: "Picture description", description: "For screen readers." }),
+                side: fields.select({
+                  label: "Picture side",
+                  options: [
+                    { label: "Right", value: "right" },
+                    { label: "Left", value: "left" },
+                  ],
+                  defaultValue: "right",
+                }),
+                edge: fields.checkbox({ label: "Picture touches the edge of the screen", defaultValue: true }),
+                ...sectionLook,
+              }),
+            },
+            cards: {
+              label: "Row of cards",
+              itemLabel: (p) => `Cards: ${p.fields.heading.value || "no heading"}`,
+              schema: fields.object({
+                heading: fields.text({ label: "Heading (optional)", description: headingHint }),
+                text: fields.text({ label: "Text (optional)", multiline: true, description: richHint }),
+                big: fields.checkbox({
+                  label: "Big titles above the pictures",
+                  description: "Unchecked puts small titles under the pictures.",
+                  defaultValue: false,
+                }),
+                flush: fields.checkbox({ label: "Edge to edge, with no gaps", defaultValue: false }),
+                ratio: fields.select({
+                  label: "Picture shape",
+                  options: [
+                    { label: "Show the whole picture", value: "natural" },
+                    { label: "Crop to 4:3", value: "4 / 3" },
+                    { label: "Crop to 4:5", value: "4 / 5" },
+                  ],
+                  defaultValue: "natural",
+                }),
+                cards: fields.array(
+                  fields.object({
+                    title: fields.text({ label: "Title" }),
+                    line: fields.text({ label: "Bold line (optional)" }),
+                    text: fields.text({ label: "Text", multiline: true, description: richHint }),
+                    image: photo("Picture (optional)"),
+                    alt: fields.text({ label: "Picture description", description: "For screen readers." }),
+                    background: color("Card color (optional)", "Hex code. Leave empty for no card color."),
+                  }),
+                  { label: "Cards", itemLabel: (p) => p.fields.title.value || "Card" },
+                ),
+                ...sectionLook,
+              }),
+            },
+            notes: {
+              label: "Large notes",
+              itemLabel: (p) => `Notes: ${p.fields.notes.elements.map((n) => n.fields.label.value).join(", ")}`,
+              schema: fields.object({
+                notes: fields.array(
+                  fields.object({
+                    label: fields.text({ label: "Label", description: "e.g. What shipped" }),
+                    text: fields.text({ label: "Text", multiline: true, description: richHint }),
+                  }),
+                  { label: "Notes (one or two)", itemLabel: (p) => p.fields.label.value || "Note" },
+                ),
+                ...sectionLook,
+              }),
+            },
+          },
+          { label: "Full color · Sections" },
+        ),
 
         // ---- Page header (both layouts) ----
         role: fields.text({ label: "Page · Role" }),

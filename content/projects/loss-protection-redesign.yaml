@@ -8,7 +8,7 @@ disciplines:
   - Development
 published: true
 wide: false
-homeOrder: 1
+homeOrder: 3
 sortOrder: 2
 thumbnail: /images/projects/loss-protection-redesign/thumbnail.jpg
 role: E-commerce product designer
@@ -184,3 +184,7 @@ outcomeDifferently: >-
   I would also record completion rates and support tickets before launch, so
   there is something to compare against.
 groups: []
+question: trust a page that looks broken?
+kind: Forms, designed and coded
+colorBackground: '#004A07'
+colorAccent: '#8DF29A'

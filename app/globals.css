@@ -38,6 +38,7 @@
   --text-xl:   clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);    /* card titles */
   --text-2xl:  clamp(1.5rem, 1.2rem + 1.2vw, 2rem);       /* section headings */
   --text-3xl:  clamp(2rem, 1.4rem + 2.4vw, 3rem);         /* page titles */
+  --text-5xl:  clamp(2.875rem, 5.9vw, 5.75rem);           /* home hero, large statements */
   --text-4xl:  clamp(2.5rem, 1.6rem + 3.6vw, 4.5rem);     /* home hero */
 
   --leading-tight: 1.1;    /* large headings */
@@ -59,6 +60,7 @@
   /* Layout */
   --container: 65rem;      /* 1040px content width, matches the wireframes */
   --gutter: clamp(1.25rem, 5vw, 7.5rem);
+  --wide-gutter: max(clamp(1.25rem, 4.45vw, 4rem), calc((100% - 82rem) / 2)); /* full-width pages */
   --radius-sm: 4px;        /* buttons, inputs */
   --radius-pill: 999px;    /* filter chips */
   /* Images and thumbnails stay square-cornered so the work looks uncropped and exact. */

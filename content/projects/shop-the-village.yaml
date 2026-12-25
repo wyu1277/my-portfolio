@@ -8,8 +8,9 @@ disciplines:
   - Campaigns
 published: true
 wide: false
+homeOrder: 5
 sortOrder: 2
-thumbnail: /images/projects/shop-the-village/thumbnail.png
+thumbnail: /images/projects/shop-the-village/thumbnail.jpg
 role: Graphic Design Intern
 company: Greenwich Village Chelsea Chamber of Commerce
 timeline: Nov 2021 - Dec 2021
@@ -76,3 +77,7 @@ reflection: >-
   Adapting an existing palette to a season taught me how far a brand can stretch
   while still looking like itself.
 heroAlt: Shop the Village kiosk poster beside the campaign logo on a cream background
+question: go out this winter?
+kind: Kiosk and social campaign
+colorBackground: '#3F5A9C'
+colorAccent: '#F3DDBF'

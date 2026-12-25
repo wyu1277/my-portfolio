@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import ImageFrame from "@/components/ui/ImageFrame";
-import ContactBand from "@/components/layout/ContactBand";
 import { getAbout } from "@/lib/about";
 import { getSite } from "@/lib/site";
 import styles from "./page.module.css";
@@ -59,7 +58,6 @@ export default async function AboutPage() {
           <p className={styles.toolsList}>{about.tools}</p>
         </section>
       </div>
-      <ContactBand />
     </>
   );
 }

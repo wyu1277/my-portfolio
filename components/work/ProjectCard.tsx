@@ -25,7 +25,7 @@ export default function ProjectCard({
           src={project.thumbnail}
           alt=""
           label={project.placeholder}
-          ratio={wide ? "7 / 5" : "4 / 3"}
+          ratio="7 / 5"
           shadow={shadowFor[project.category]}
           sizes={
             wide

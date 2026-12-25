@@ -12,9 +12,11 @@ const DEFAULTS = {
     "I'm a designer who also codes. I work out the reason behind a design before I make it, whether it's a website, a storefront, or the emails and ads around it.",
   primaryLabel: "See my work",
   secondaryLabel: "Get in touch",
+  projectsHeading: "Selected projects",
+  creativeHeading: "And the emails and ads around it",
 };
 
-/** The words in the Home page hero. */
+/** The words on the Home page. */
 export async function getHome() {
   const h = await reader.singletons.homePage.read();
   return {
@@ -24,5 +26,7 @@ export async function getHome() {
     subline: h?.subline || DEFAULTS.subline,
     primaryLabel: h?.primaryLabel || DEFAULTS.primaryLabel,
     secondaryLabel: h?.secondaryLabel || DEFAULTS.secondaryLabel,
+    projectsHeading: h?.projectsHeading || DEFAULTS.projectsHeading,
+    creativeHeading: h?.creativeHeading || DEFAULTS.creativeHeading,
   };
 }

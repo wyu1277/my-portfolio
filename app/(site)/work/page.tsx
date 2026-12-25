@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import WorkIndex from "@/components/work/WorkIndex";
-import ContactBand from "@/components/layout/ContactBand";
 import { getProjects } from "@/lib/content";
 import styles from "./page.module.css";
 
@@ -20,7 +19,6 @@ export default async function WorkPage() {
         </header>
         <WorkIndex projects={projects} />
       </div>
-      <ContactBand />
     </>
   );
 }

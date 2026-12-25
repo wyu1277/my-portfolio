@@ -26,6 +26,11 @@ Tips:
 - **Descriptions matter.** Fill in the description for every image and video. Screen readers read it aloud.
 - **Images:** under about 500 KB. The site resizes them for each screen.
 - **Videos:** MP4, under about 3 MB, with a JPG poster image.
+- **Homepage projects:** give a project a **Home page position** from 1 to 5, a **Question** (it finishes "Why ..."), and two colors.
+- **Colors:** type a hex code like `#FFEC01`. Text turns black or white by itself. Check that the accent is easy to read on the background.
+- **Full-color case study:** turn it on inside the project, then add picture, split, cards, or notes sections and drag them into order.
+- **Bold color in a heading:** put `**two stars**` around the words.
+- **Moving clips on the homepage:** a silent MP4 under about 250 KB, a few seconds long. The full video stays on the Creative page.
 - A project appears once **Published** is checked. It gets its own page once it has a **Brief**.
 
 ## Where things live
@@ -35,7 +40,9 @@ Tips:
 | `app/(site)/` | One folder per page, plus the shared layout |
 | `app/(keystatic)/`, `app/api/` | The editor. Blocked on the live site |
 | `app/globals.css` | Colors, type sizes, spacing, and base styles |
-| `components/layout/` | Header and phone menu, footer, red contact band |
+| `components/layout/` | Header and phone menu, footer, next-project band |
+| `components/home/` | Homepage: the project takeover and the moving row of emails and ads |
+| `components/story/` | Full-color case studies (Le Waf, Dataclay) |
 | `components/work/` | Project cards and case study pages |
 | `components/creative/` | Creative page and video player |
 | `components/ui/` | Shared pieces: filter bar, images, zoom, text |

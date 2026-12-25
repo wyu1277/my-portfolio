@@ -62,13 +62,6 @@
 .outcome { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-12); }
 .outcomeHead { margin-bottom: var(--space-3); font-size: var(--text-xl); }
 
-.next { display: block; padding: var(--space-16) clamp(1.25rem, 5vw, 4rem); background: var(--accent); color: var(--on-accent); text-decoration: none; }
-.next:focus-visible { outline-color: var(--white); outline-offset: -8px; } /* the usual red ring vanishes on red */
-.next:hover { background: var(--accent-hover); color: var(--on-accent); }
-.nextInner { display: flex; gap: var(--space-4); align-items: center; justify-content: space-between; max-width: 66rem; margin: 0 auto; }
-.nextLabel { display: block; margin-bottom: var(--space-2); font-size: 0.75rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
-.nextTitle { display: block; overflow-wrap: anywhere; font-size: clamp(2rem, 1.2rem + 2.6vw, 3rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.05; }
-.nextArrow { font-size: 3rem; }
 
 @media (max-width: 800px) {
   .meta { grid-template-columns: repeat(auto-fit, minmax(min(100%, 8.5rem), 1fr)); }

@@ -12,6 +12,8 @@ const DEFAULTS = {
   name: "Wilson Yu",
   email: "why@whydesigns.co",
   location: "New York",
+  signoff: "Why not say hello?",
+  availability: "Open to design and front-end roles in New York or remote.",
 };
 
 /** Name, email, LinkedIn, location, and resume, used across the whole site. */
@@ -22,6 +24,8 @@ export async function getSite() {
     email: s?.email || DEFAULTS.email,
     linkedin: s?.linkedin || "",
     location: s?.location || DEFAULTS.location,
+    signoff: s?.signoff || DEFAULTS.signoff,
+    availability: s?.availability || DEFAULTS.availability,
     resume: publicFile(s?.resume, "files"),
   };
 }

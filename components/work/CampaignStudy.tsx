@@ -1,4 +1,5 @@
 import Link from "next/link";
+import NextProject from "@/components/layout/NextProject";
 import type { CSSProperties, ReactNode } from "react";
 import ImageFrame from "@/components/ui/ImageFrame";
 import type { Project } from "@/data/projects";
@@ -112,17 +113,7 @@ export default function CampaignStudy({ project, study, next }: Props) {
         </div>
       </div>
 
-      {next && (
-        <Link href={`/work/${next.slug}`} className={base.next}>
-          <span className={base.nextInner}>
-            <span>
-              <span className={base.nextLabel}>Next project</span>
-              <span className={base.nextTitle}>{next.title}</span>
-            </span>
-            <span className={base.nextArrow} aria-hidden="true">&rarr;</span>
-          </span>
-        </Link>
-      )}
+      {next && <NextProject project={next} />}
     </>
   );
 }

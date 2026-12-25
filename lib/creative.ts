@@ -29,6 +29,8 @@ export async function getCreativeItems(): Promise<CreativeItem[]> {
       alt: entry.alt || undefined,
       video: publicFile(entry.video, "videos", `videos/${slug}`),
       poster: publicImage(entry.poster, "images/creative", `images/creative/${slug}`),
+      preview: publicFile(entry.preview, "videos", `videos/${slug}`),
+      onHome: entry.onHome,
       captions: publicFile(entry.captions, "videos", `videos/${slug}`),
       note: entry.note || undefined,
     }));

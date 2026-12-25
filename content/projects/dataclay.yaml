@@ -242,3 +242,142 @@ outcomeDifferently: >-
   I would define those roles first, then fix the two contrast misses and make
   the table headers stick.
 groups: []
+question: pay more for Pro?
+kind: Shop and tutorial library
+colorBackground: '#101227'
+colorAccent: '#36FFAB'
+storyOn: true
+storyFont: geometric
+storyImage: /images/projects/dataclay/storyImage.jpg
+storyAlt: 'Dataclay homepage: neon letters on navy and the words Start creating with
+  powerful video editing software'
+storyHeadline: 'Choose the tool.
+
+  Then learn it.'
+storyIntro: Dataclay’s Templater turns one After Effects design into hundreds of videos.
+  During a rebrand, I redesigned the page that sells it and the library that teaches
+  it, then built most of the pages.
+story:
+- discriminant: cards
+  value:
+    heading: Three buyers, one page
+    text: ''
+    big: true
+    flush: true
+    ratio: natural
+    cards:
+    - title: Rig
+      text: An artist tired of swapping content by hand
+      line: “Is the basic edition enough for me?”
+      background: '#E983FF'
+      alt: ''
+    - title: Pro
+      text: A studio turning client data into many videos
+      line: “What does paying monthly add?”
+      background: '#36FFAB'
+      alt: ''
+    - title: Bot
+      text: A developer producing video on demand
+      line: “Can I control it from my own system?”
+      background: '#4ADFEA'
+      alt: ''
+    background: ''
+    accentHeading: false
+- discriminant: cards
+  value:
+    heading: Same content, three orders
+    text: I showed the technical lead about three layouts per page and revised from
+      his feedback. The order decides which buyer the page serves first.
+    big: false
+    flush: false
+    ratio: natural
+    cards:
+    - title: A. Explain, then price
+      text: Teaches a new visitor, but returning buyers scroll the whole page to reach
+        the cart.
+      image: /images/projects/dataclay/story/1/value/cards/0/image.jpg
+      alt: 'Shop layout A: descriptions first, then the comparison table'
+      background: '#22253F'
+      line: ''
+    - title: B. Price first
+      text: Fast for a decided buyer. The live shop follows this order.
+      image: /images/projects/dataclay/story/1/value/cards/1/image.jpg
+      alt: 'Shop layout B: license cards first, with Pro in solid green'
+      background: '#36FFAB'
+      line: ''
+    - title: C. Color per edition
+      text: Easy to tell apart, but it drops the use cases, and nothing stands out.
+      image: /images/projects/dataclay/story/1/value/cards/2/image.jpg
+      alt: 'Shop layout C: one color block for each edition'
+      background: '#22253F'
+      line: ''
+    background: ''
+    accentHeading: false
+- discriminant: split
+  value:
+    heading: Upgrade where the **color** changes
+    text: 'Seventeen rows of identical checkmarks make you do the math. Here each
+      dot takes the color of the edition that adds the feature: pink for Rig, green
+      for Pro, cyan for Bot.'
+    image: /images/projects/dataclay/story/2/value/image.jpg
+    alt: Feature comparison table with pink, green, and cyan dots
+    side: right
+    edge: true
+    background: '#1A1D38'
+    accentHeading: false
+- discriminant: cards
+  value:
+    heading: Loud meant nothing
+    text: My first tutorial cards were filled with brand color, but Beginner could
+      be purple on one card and green on the next. The quieter version gives each
+      level one color and keeps it.
+    big: false
+    flush: false
+    ratio: natural
+    background: '#7338D6'
+    cards:
+    - title: 'First: color everywhere'
+      text: ''
+      image: /images/projects/dataclay/story/3/value/cards/0/image.jpg
+      alt: 'First version: whole cards filled with purple, pink, green, and cyan'
+      line: ''
+      background: ''
+    - title: 'Final: one color, one meaning'
+      text: Green for Beginner, cyan for Intermediate, purple for Expert.
+      image: /images/projects/dataclay/story/3/value/cards/1/image.jpg
+      alt: 'Final version: white cards with one color for each level'
+      line: ''
+      background: ''
+    accentHeading: false
+- discriminant: split
+  value:
+    heading: Filter without losing your place
+    text: Filters slide in over the page you were on. Each one shows how many videos
+      it holds before you pick it, and Done never leaves the screen.
+    image: /images/projects/dataclay/story/4/value/image.jpg
+    alt: Filter panel open over the tutorial library
+    side: right
+    edge: true
+    background: '#36FFAB'
+    accentHeading: false
+- discriminant: picture
+  value:
+    heading: One button, nine backgrounds
+    text: Every brand color can sit behind a button, so I tested them all. On the
+      two bright purples, the default button switches from purple to green.
+    image: /images/projects/dataclay/story/5/value/image.jpg
+    alt: 'Button study: three button states on nine background colors'
+    background: '#FFFFFF'
+    accentHeading: false
+- discriminant: notes
+  value:
+    notes:
+    - label: What shipped
+      text: I built most of the pages in Bricks Builder, and the technical lead coded
+        the interactive parts. The card style, buttons, and shop layout are still
+        in use.
+    - label: What I would do differently
+      text: Give each color one job across the whole site. Green means Pro in the
+        shop but Beginner in the tutorials.
+    background: ''
+    accentHeading: false

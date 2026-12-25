@@ -1,0 +1,37 @@
+.band {
+  --focus-ring: var(--white);
+  padding: clamp(4rem, 6vw, 5.5rem) var(--wide-gutter) clamp(4rem, 6.5vw, 6rem);
+  background: var(--ink);
+  color: var(--white);
+}
+.head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-6) var(--space-16); margin-bottom: var(--space-12); }
+.head h2 { max-width: 8.5em; font-size: var(--text-5xl); font-weight: 800; line-height: 0.96; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.button,
+.button:hover {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 var(--space-6);
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: none;
+  color: var(--white);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+.button:hover { text-decoration: underline; }
+
+/* Each piece grows by its own shape, so everything ends up the same height, uncropped */
+.row { display: flex; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.row li { flex: 1 1 0; min-width: 0; }
+.row img,
+.row video { width: 100%; height: 100%; }
+
+/* Phones: slide sideways */
+@media (max-width: 800px) {
+  .row { gap: 0.875rem; margin-inline: calc(var(--wide-gutter) * -1); padding-inline: var(--wide-gutter); overflow-x: auto; }
+  .row li { flex: none; height: 17rem; }
+}

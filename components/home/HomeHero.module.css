@@ -1,0 +1,121 @@
+.hero {
+  background: var(--bg);
+  color: var(--text);
+  transition: background-color 280ms linear, color 280ms linear;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: var(--space-12) var(--space-16);
+  padding: var(--space-6) var(--wide-gutter) 1rem;
+}
+.copy { min-height: 29rem; } /* room for three lines, so the projects below never jump */
+
+@media (min-width: 1400px) { .copy { min-height: 30.5rem; } }
+
+.eyebrow { display: block; margin: 0 0 var(--space-4); color: var(--accent); font-size: var(--text-lg); font-weight: 700; }
+.headline { font-size: var(--text-5xl); font-weight: 800; line-height: 0.96; letter-spacing: -0.02em; }
+.why { color: var(--accent); }
+.sub { max-width: 34rem; margin: 1.25rem 0 var(--space-6); font-size: 1.1875rem; line-height: 1.48; }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+
+.primary,
+.secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 var(--space-6);
+  border-radius: var(--radius-sm);
+  text-decoration: none;
+}
+.primary,
+.primary:hover { background: var(--accent); color: var(--on-accent); font-weight: 700; }
+.secondary,
+.secondary:hover { border: 1px solid currentColor; color: var(--text); font-weight: 500; }
+@media (hover: hover) {
+  .primary:hover,
+  .secondary:hover { text-decoration: underline; }
+}
+
+.tile {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: start;
+  aspect-ratio: 7 / 5;
+  margin: 0 16px 16px 0;
+  background: var(--red-500);
+  box-shadow: 16px 16px 0 var(--shadow, var(--ink));
+}
+.logo { width: auto; height: 78%; filter: brightness(0) invert(1); }
+.preview { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity 260ms linear; }
+
+.projects { padding: 0 var(--wide-gutter) 3.5rem; }
+.bar {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--space-6);
+  margin-bottom: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid currentColor;
+}
+.bar h2 { font-size: 1.5rem; font-weight: 800; }
+.bar a { padding-block: 0.6rem; color: var(--text); font-weight: 700; }
+
+.cards,
+.panels { margin: 0; padding: 0; list-style: none; }
+.cards { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--space-6); }
+.card { display: block; color: var(--text); text-decoration: none; transition: transform 200ms var(--ease); }
+.card:hover { color: var(--text); }
+.on { transform: translateY(-6px); }
+.thumb { width: 100%; aspect-ratio: 7 / 5; object-fit: cover; border-bottom: 6px solid transparent; box-sizing: content-box; }
+.on .thumb { border-color: var(--accent); }
+.meta { display: flex; gap: 0.625rem; margin-top: var(--space-2); line-height: 1.35; }
+.meta strong { display: block; }
+.number { color: var(--accent); font-weight: 800; }
+.kind { display: block; font-size: 0.9375rem; }
+
+.panels { display: none; }
+
+/* Small tablets: three across */
+@media (max-width: 1000px) {
+  .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Phones: scrolling through the panels replaces pointing at the cards */
+@media (max-width: 800px) {
+  .top { grid-template-columns: minmax(0, 1fr); gap: var(--space-8); padding-block: var(--space-8) var(--space-12); }
+  .copy { min-height: 0; }
+  .eyebrow { font-size: 1rem; margin-bottom: var(--space-3); }
+  .tile { margin-right: 12px; box-shadow: 12px 12px 0 var(--ink); }
+  .preview,
+  .cards { display: none; }
+
+  .projects { padding: 0; }
+  .bar { margin-inline: var(--wide-gutter); }
+
+  .panels { display: block; }
+  .panel {
+    display: block;
+    padding: var(--space-12) var(--wide-gutter);
+    background: var(--bg);
+    color: var(--text);
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .panel:hover { color: var(--text); }
+  .panel:focus-visible { outline-offset: -8px; }
+  .question { font-size: clamp(2.25rem, 10.8vw, 3.5rem); font-weight: 800; line-height: 0.98; letter-spacing: -0.02em; }
+  .panelImage {
+    width: calc(100% - 12px);
+    aspect-ratio: 7 / 5;
+    object-fit: cover;
+    margin: var(--space-6) 0 2.25rem;
+    box-shadow: 12px 12px 0 var(--shadow);
+  }
+  .panelFoot { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); }
+  .panelFoot > :first-child { flex: 1 1 7rem; line-height: 1.35; }
+}

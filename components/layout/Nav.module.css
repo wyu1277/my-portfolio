@@ -1,11 +1,19 @@
 .header {
+  /* Full-color pages set the --page colors (see PageColors.tsx). Other pages use the site's own. */
+  --bg: var(--page-bg, var(--white));
+  --text: var(--page-text, var(--ink));
+  --accent: var(--page-accent, var(--red-500));
+  --border: var(--page-line, var(--line));
+  --focus-ring: var(--page-text, var(--red-700));
+
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-4);
-  padding: var(--space-4) clamp(1.25rem, 5vw, 4rem);
+  padding: var(--space-4) var(--wide-gutter);
   border-bottom: 1px solid var(--border);
   background: var(--bg);
+  transition: background-color 280ms linear;
 }
 
 .name {
@@ -17,6 +25,11 @@
 .logo {
   width: auto;
   height: 48px;
+  filter: var(--page-logo, none);
+}
+/* High contrast mode swaps the header color, so the logo carries its own white backing. */
+@media (forced-colors: active) {
+  .logo { padding: 2px; background: #fff; filter: none; forced-color-adjust: none; }
 }
 
 .list {
@@ -94,14 +107,14 @@
     padding: 0 var(--space-4);
     border: 1px solid var(--text);
     border-radius: var(--radius-sm);
-    background: var(--white);
+    background: transparent;
     color: var(--text);
     font: inherit;
     font-weight: 700;
     cursor: pointer;
   }
   .toggle:active { opacity: 0.7; }
-  .open .toggle { background: var(--text); color: var(--white); }
+  .open .toggle { background: var(--text); color: var(--bg); }
 
   /* The two lines that turn into an X */
   .lines {
@@ -126,6 +139,9 @@
 
   /* A window below the header. It clips the sheet while the sheet slides. */
   .nav {
+    --accent: var(--red-500); /* the sheet is always brand red */
+    --focus-ring: var(--red-700);
+
     position: fixed;
     inset: var(--header-height) 0 0;
     overflow: hidden;

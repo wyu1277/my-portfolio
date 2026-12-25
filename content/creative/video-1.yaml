@@ -8,3 +8,5 @@ video: /videos/video-1/video.mp4
 poster: /images/creative/video-1/poster.jpg
 published: true
 sortOrder: 1
+onHome: true
+preview: /videos/video-1/preview.mp4

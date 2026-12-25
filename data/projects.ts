@@ -1,4 +1,5 @@
 import type { Picture } from "@/lib/files";
+import type { Palette } from "./story";
 
 // The shape of a project card. The projects live in content/projects.
 
@@ -16,8 +17,11 @@ export type Project = {
   published: boolean; // false = hidden everywhere
   hasStudy?: boolean; // true once the project page has content
   wide?: boolean; // true = large feature card
-  homeOrder?: number; // 1 to 3 = featured on the Home page
+  homeOrder?: number; // 1 to 5 = featured on the Home page
   sortOrder?: number; // lower comes first within a section
+  question: string; // finishes "Why ..." on the Home page
+  kind: string; // type of work, e.g. Online store
+  palette: Palette;
   thumbnail?: Picture;
   thumbnailAlt?: string; // used when the project is shared on social media
 };

@@ -15,6 +15,8 @@ export type CreativeItem = {
   alt?: string; // describes the image, or what happens in the video
   video?: string;
   poster?: Picture;
+  preview?: string; // short silent clip for the Home page
+  onHome: boolean;
   captions?: string;
   note?: string; // longer text, used by the functional graphics feature
 };

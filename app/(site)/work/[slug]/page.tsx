@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudy from "@/components/work/CaseStudy";
 import CampaignStudy from "@/components/work/CampaignStudy";
-import { getProjects, getStudy } from "@/lib/content";
+import Story from "@/components/story/Story";
+import { getProjects, getStory, getStudy } from "@/lib/content";
 
 type Params = Promise<{ slug: string }>;
 
 // Only published projects with a written brief get a page. Everything else is a 404.
 async function available() {
-  return (await getProjects()).filter((p) => p.published && p.hasStudy);
+  // "Next project" follows the order on the Home page, then everything else.
+  const order = (p: { homeOrder?: number }) => p.homeOrder ?? 99;
+  return (await getProjects()).filter((p) => p.published && p.hasStudy).sort((a, b) => order(a) - order(b));
 }
 
 export async function generateStaticParams() {
@@ -51,6 +54,9 @@ export default async function CaseStudyPage({ params }: { params: Params }) {
 
   const project = list[index];
   const next = list.length > 1 ? list[(index + 1) % list.length] : undefined;
+
+  const story = await getStory(slug);
+  if (story) return <Story project={project} story={story} next={next} />;
 
   const result = await getStudy(slug);
   if (!result) notFound();

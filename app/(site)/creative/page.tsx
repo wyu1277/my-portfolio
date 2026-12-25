@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import CreativeGallery from "@/components/creative/CreativeGallery";
-import ContactBand from "@/components/layout/ContactBand";
 import { getProjects } from "@/lib/content";
 import { getCreativeItems, getCreativeIntro } from "@/lib/creative";
 import styles from "./page.module.css";
@@ -27,7 +26,6 @@ export default async function CreativePage() {
         </header>
         <CreativeGallery items={items} campaigns={campaigns} />
       </div>
-      <ContactBand />
     </>
   );
 }
