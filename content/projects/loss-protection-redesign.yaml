@@ -300,13 +300,11 @@ story:
 - discriminant: split
   value:
     heading: My first button broke a live page
-    text: 'I used a newer kind of button. On the live Canada store, valid numbers
-      started going to a page that doesn’t exist.
+    text: >-
+      I used a newer kind of button. I tested with a real Loss Protection number throughout, which is how I caught the problem: on the live Canada store, valid numbers started going to a page that doesn’t exist.
 
 
-      With Claude’s help I compared what the old and new forms sent, and we went back
-      to the original type. Then the store theme stretched it, so I gave its styles
-      priority over the theme’s.'
+      With Claude’s help I compared what the old and new forms sent, and we went back to the original type. Then the store theme stretched it, so I gave its styles priority over the theme’s.
     alt: 'The layout bug, rebuilt: a stretched Continue button squeezing the number
       field'
     side: right
