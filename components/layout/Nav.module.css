@@ -43,7 +43,6 @@
 /* Wide screens: links in a row */
 @media not all and (max-width: 800px) {
   .toggle,
-  .number,
   .extras { display: none; }
 
   .list {
@@ -188,7 +187,6 @@
   .link {
     display: flex;
     align-items: baseline;
-    gap: 1.25rem;
     padding: 0.875rem clamp(1.25rem, 5vw, 4rem);
     border-bottom: 1px solid rgb(255 255 255 / 0.35);
     color: var(--on-accent);
@@ -202,12 +200,6 @@
   .link:active { background: var(--accent-hover); }
   .link[aria-current],
   .link[aria-current]:hover { background: var(--white); color: var(--accent); }
-
-  .number {
-    width: 1.625rem;
-    font-size: var(--text-base);
-    letter-spacing: 0;
-  }
 
   .extras {
     margin-top: auto;

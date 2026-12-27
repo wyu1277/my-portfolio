@@ -97,10 +97,9 @@ export default function CreativeGallery({
         {visible.length} {visible.length === 1 ? "section" : "sections"} shown
       </p>
 
-      {visible.map((s, i) => (
+      {visible.map((s) => (
         <section key={s.key} className={styles.section} aria-labelledby={`creative-${s.key}`}>
           <div>
-            <p className={styles.num} aria-hidden="true">{String(i + 1).padStart(2, "0")}</p>
             <h2 id={`creative-${s.key}`} className={styles.sectionTitle}>{s.title}</h2>
             {s.note && <p className={styles.note}>{s.note}</p>}
           </div>

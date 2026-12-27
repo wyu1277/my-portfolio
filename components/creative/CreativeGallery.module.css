@@ -7,8 +7,7 @@
 }
 /* The filter bar already draws the line above the first section */
 .section:first-of-type { border-top: 0; }
-.num { margin: 0; color: var(--accent); font-size: 3.5rem; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
-.sectionTitle { margin-top: var(--space-3); font-size: var(--text-xl); }
+.sectionTitle { margin-top: 0; font-size: var(--text-xl); }
 .note { margin: var(--space-2) 0 0; color: var(--text-muted); font-size: var(--text-sm); }
 
 .grid {

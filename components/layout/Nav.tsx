@@ -95,7 +95,7 @@ export default function Nav({ email, resume, location }: Props) {
           }}
         >
           <ul className={styles.list}>
-            {links.map((l, i) => (
+            {links.map((l) => (
               <li key={l.href}>
                 <Link
                   href={l.href}
@@ -103,7 +103,6 @@ export default function Nav({ email, resume, location }: Props) {
                   aria-current={isActive(l.href) ? "page" : undefined}
                   onClick={close}
                 >
-                  <span className={styles.number} aria-hidden="true">0{i + 1}</span>
                   {l.label}
                 </Link>
               </li>
