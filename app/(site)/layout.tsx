@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Bricolage_Grotesque } from "next/font/google";
 import Nav from "@/components/layout/Nav";
 import Footer from "@/components/layout/Footer";
+import Analytics from "@/components/layout/Analytics";
 import { SITE_URL, getSite } from "@/lib/site";
 import "../globals.css";
 
@@ -31,6 +32,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Nav email={site.email} resume={site.resume} location={site.location} />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
+        <Analytics />
       </body>
     </html>
   );
