@@ -117,6 +117,11 @@ export default config({
         location: fields.text({ label: "Location", description: "e.g. New York" }),
         signoff: fields.text({ label: "Footer headline", description: "The last word gets the pencil underline." }),
         availability: fields.text({ label: "Footer line", description: "e.g. what kind of roles you are open to." }),
+        privacy: fields.text({
+          label: "Privacy page",
+          description: "Blank line = new paragraph. [words](https://address) = link. Your email is added at the end.",
+          multiline: true,
+        }),
         resume: fields.file({
           label: "Resume (PDF)",
           description: "Leave empty to hide every Resume link. Upload the corrected version.",

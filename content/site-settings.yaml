@@ -5,3 +5,22 @@ location: New York
 resume: /files/resume.pdf
 signoff: Why not say hello?
 availability: Open to design and front-end roles in New York or remote.
+privacy: >-
+  This site uses Google Analytics so I can see how many people visit, how they
+  found the site, roughly where they are, and which pages they look at. It also
+  counts clicks on my email address, LinkedIn, and resume.
+
+
+  To do this, Google sets cookies in your browser and receives details such as
+  the page you are on, your device and browser, and your IP address. Here is
+  [how Google uses this
+  information](https://policies.google.com/technologies/partner-sites).
+
+
+  I use it to learn which work people look at. I don’t run ads on this site, and
+  I don’t sell visitor information.
+
+
+  To opt out, you can install [Google’s opt-out browser
+  add-on](https://tools.google.com/dlpage/gaoptout) or block cookies in your
+  browser. Everything on the site still works.

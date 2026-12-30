@@ -14,6 +14,7 @@ const DEFAULTS = {
   location: "New York",
   signoff: "Why not say hello?",
   availability: "Open to design and front-end roles in New York or remote.",
+  privacy: "This site uses Google Analytics, which sets cookies, to count visits.",
 };
 
 /** Name, email, LinkedIn, location, and resume, used across the whole site. */
@@ -26,6 +27,7 @@ export async function getSite() {
     location: s?.location || DEFAULTS.location,
     signoff: s?.signoff || DEFAULTS.signoff,
     availability: s?.availability || DEFAULTS.availability,
+    privacy: s?.privacy || DEFAULTS.privacy,
     resume: publicFile(s?.resume, "files"),
   };
 }

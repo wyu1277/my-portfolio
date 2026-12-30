@@ -44,7 +44,10 @@ export default async function Footer() {
           {site.resume && <li><a href={site.resume}>Resume (PDF)</a></li>}
         </ul>
       </div>
-      <p className={styles.note}>{site.name}{site.location ? `, ${site.location}` : ""}</p>
+      <div className={styles.note}>
+        <p>{site.name}{site.location ? `, ${site.location}` : ""}</p>
+        <Link href="/privacy">Privacy</Link>
+      </div>
     </footer>
   );
 }

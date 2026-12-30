@@ -65,7 +65,9 @@
 .links { margin: 0; padding: 0; list-style: none; }
 .links a { display: inline-block; padding-block: 0.6rem; text-decoration: none; }
 .links a:hover { text-decoration: underline; }
-.note { margin: var(--space-8) 0 0; }
+.note { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--space-6); margin-top: var(--space-8); }
+.note p { margin: 0; }
+.note a { display: inline-block; padding-block: 0.6rem; }
 
 @media (max-width: 800px) {
   .top { grid-template-columns: minmax(0, 1fr); }
