@@ -42,9 +42,11 @@ storyIntro: Alexian has made pâté in New Jersey since 1982. I was the sole des
 story:
 - discriminant: cards
   value:
-    heading: Same pâté, new package
-    text: I designed both packages, and both were printed and sold. The layout and
-      the orange base stayed. The photo, type, and small print changed.
+    heading: Same pâté, fresher look
+    text: >-
+      Alexian wanted its packaging to look fresher and healthier. I kept the layout
+      and the orange base, and changed the photo, the type, and the small print. I
+      designed both packages, and both were printed and sold.
     big: true
     titles: large
     flush: true
@@ -59,7 +61,7 @@ story:
       image: /images/projects/alexian-pate/story/0/value/cards/0/image.jpg
     - title: Redesigned
       line: ''
-      text: Celery, onions, and mushrooms replace the tint. The claims fit on one line,
+      text: Celery, onions, and mushrooms put fresh food up front. The claims fit on one line,
         and an Easy Peel mark shows how it opens.
       alt: 'Redesigned package: type over fresh vegetables, with an Easy Peel mark'
       background: '#474A2A'
