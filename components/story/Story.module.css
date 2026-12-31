@@ -12,6 +12,7 @@
 .bold { --display-weight: 700; --display-space: -0.015em; }
 .elegant { --display: var(--font-display), serif; --display-weight: 400; --display-space: -0.02em; }
 .elegant :is(.headline, .heading, .big .cardTitle) { line-height: 1.05; }
+.classic { --display-weight: 500; }
 .geometric { --display: var(--font-display), var(--font-sans); --display-weight: 700; --display-space: -0.035em; }
 .headline,
 .heading,

@@ -53,7 +53,7 @@ export type StorySection = { colors: SectionColors } & (
   | { type: "notes"; notes: { label: string; text: string }[] }
 );
 
-export type StoryFont = "site" | "condensed" | "condensedBold" | "elegant" | "geometric";
+export type StoryFont = "site" | "condensed" | "condensedBold" | "elegant" | "classic" | "geometric";
 
 export type Story = {
   font: StoryFont;

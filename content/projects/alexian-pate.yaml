@@ -1,0 +1,117 @@
+title: Alexian Pâté
+byline: ETL Group · Packaging and print
+summary: >-
+  Packaging, a magazine ad, and a trade show card for a New Jersey pâté maker.
+category: campaigns
+disciplines:
+  - Campaigns
+published: true
+wide: false
+homeOrder: 4
+sortOrder: 0
+thumbnail: /images/projects/alexian-pate/thumbnail.jpg
+role: Sole designer
+company: ETL Group, for Alexian Pâté & Specialty Meats
+timeline: '2022 to 2023'
+tools: Packaging, magazine, trade show
+heroImage: /images/projects/alexian-pate/heroImage.jpg
+heroAlt: Pâté spread on bread beside mustard, basil, cucumber, and radish, under the Alexian logo
+briefText: >-
+  Alexian has made pâté in New Jersey since 1982. I was the sole designer for its
+  packaging, magazine ads, trade show card, and newsletters.
+constraint: ''
+options: []
+decisions: []
+components: []
+gallery: []
+comparisons: []
+groups: []
+question: make pâté look fresh?
+kind: Packaging and print
+colorBackground: '#CE8644'
+colorAccent: '#2B2D16'
+storyOn: true
+storyFont: classic
+storyImage: /images/projects/alexian-pate/storyImage.jpg
+storyAlt: Pâté spread on bread beside mustard, basil, cucumber, and radish, under the Alexian logo
+storyHeadline: 'Pâté, from the
+
+  page to the shelf'
+storyIntro: Alexian has made pâté in New Jersey since 1982. I was the sole designer
+  for its packaging, magazine ads, trade show card, and newsletters.
+story:
+- discriminant: cards
+  value:
+    heading: Same pâté, new package
+    text: I designed both packages, and both were printed and sold. The layout and
+      the orange base stayed. The photo, type, and small print changed.
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: First
+      line: ''
+      text: An orange-tinted photo fills the top, with four lines of claims under the
+        name.
+      alt: 'First package: serif type over an orange-tinted photo'
+      background: '#D6DDA9'
+      image: /images/projects/alexian-pate/story/0/value/cards/0/image.jpg
+    - title: Redesigned
+      line: ''
+      text: Celery, onions, and mushrooms replace the tint. The claims fit on one line,
+        and an Easy Peel mark shows how it opens.
+      alt: 'Redesigned package: type over fresh vegetables, with an Easy Peel mark'
+      background: '#474A2A'
+      image: /images/projects/alexian-pate/story/0/value/cards/1/image.jpg
+    background: ''
+    accentHeading: false
+- discriminant: split
+  value:
+    heading: On the page, the food does the talking
+    text: 'This magazine ad marked 40 years and invited people to the booth at the
+      Summer Fancy Food Show.
+
+
+      The photo gets most of the page. The message, booth number, and website sit
+      together at the bottom.'
+    alt: 'Magazine ad: pâté on crackers, with the line Celebrating 40 Years'
+    side: right
+    edge: false
+    background: '#F3E9DC'
+    accentHeading: false
+    image: /images/projects/alexian-pate/story/1/value/image.jpg
+- discriminant: cards
+  value:
+    heading: At the show, a card to take home
+    text: ''
+    big: true
+    titles: large
+    flush: true
+    ratio: natural
+    cards:
+    - title: Front
+      line: ''
+      text: One photo and the logo. Nothing to read yet.
+      alt: 'Front of the card: pâté on bread under the Alexian logo'
+      background: '#474A2A'
+      image: /images/projects/alexian-pate/story/2/value/cards/0/image.jpg
+    - title: Back
+      line: ''
+      text: What it is, what it leaves out, and a QR code that leads to the store locator.
+      alt: 'Back of the card: product line, four benefits, and a QR code'
+      background: '#D6DDA9'
+      image: /images/projects/alexian-pate/story/2/value/cards/1/image.jpg
+    background: ''
+    accentHeading: false
+- discriminant: notes
+  value:
+    notes:
+    - label: What I made
+      text: Two package designs, a magazine ad, and a two-sided trade show card. Both
+        packages were printed and sold.
+    - label: My role
+      text: I was the only designer on the account at ETL Group, and handled its newsletters
+        too.
+    background: ''
+    accentHeading: false

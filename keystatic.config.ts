@@ -333,6 +333,7 @@ export default config({
             { label: "Tall and narrow (Antonio)", value: "condensed" },
             { label: "Tall and bold (Antonio Bold)", value: "condensedBold" },
             { label: "Elegant serif (Gilda Display)", value: "elegant" },
+            { label: "Classic serif (EB Garamond)", value: "classic" },
             { label: "Geometric (Space Grotesk)", value: "geometric" },
           ],
           defaultValue: "site",

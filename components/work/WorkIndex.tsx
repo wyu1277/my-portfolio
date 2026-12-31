@@ -12,7 +12,7 @@ type Filter = (typeof allFilters)[number];
 
 const sections: { category: Category; title: string; sub: string }[] = [
   { category: "design", title: "Product and web design", sub: "Interfaces designed and, where it applies, built." },
-  { category: "campaigns", title: "Campaigns", sub: "Designed for kiosks, market screens, and social, and seen in public." },
+  { category: "campaigns", title: "Campaigns", sub: "Designed for kiosks, store shelves, screens, and social, and seen in public." },
   { category: "systems", title: "Systems", sub: "The work that keeps a store usable and trusted." },
 ];
 

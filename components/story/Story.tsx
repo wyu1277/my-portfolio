@@ -1,5 +1,5 @@
 import type { CSSProperties } from "react";
-import { Antonio, Gilda_Display, Space_Grotesk } from "next/font/google";
+import { Antonio, EB_Garamond, Gilda_Display, Space_Grotesk } from "next/font/google";
 import PageColors from "@/components/layout/PageColors";
 import NextProject from "@/components/layout/NextProject";
 import ZoomableImage from "@/components/ui/ZoomableImage";
@@ -14,11 +14,13 @@ import styles from "./Story.module.css";
 const antonio = Antonio({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
 const grotesk = Space_Grotesk({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
 const gilda = Gilda_Display({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap", preload: false });
+const garamond = EB_Garamond({ subsets: ["latin"], variable: "--font-display", display: "swap", preload: false });
 const fonts = {
   site: styles.site,
   condensed: `${antonio.variable} ${styles.condensed}`,
   condensedBold: `${antonio.variable} ${styles.condensed} ${styles.bold}`,
   elegant: `${gilda.variable} ${styles.elegant}`,
+  classic: `${garamond.variable} ${styles.elegant} ${styles.classic}`,
   geometric: `${grotesk.variable} ${styles.geometric}`,
 };
 
